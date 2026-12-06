@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate static pages for AI 好物 (GitHub Pages under /ai-hao-wu/)."""
+"""Generate static pages for AI 好物 — directory layout (GitHub Pages /ai-hao-wu/)."""
 from __future__ import annotations
 
 import json
-import re
 import shutil
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site"
@@ -16,8 +16,6 @@ DATA = json.loads((ROOT / "data" / "tools.json").read_text(encoding="utf-8"))
 SITE = DATA["site"]
 CATEGORIES = {c["slug"]: c for c in DATA["categories"]}
 TOOLS = DATA["tools"]
-
-# newest first
 TOOLS_SORTED = sorted(TOOLS, key=lambda t: t.get("added", ""), reverse=True)
 
 PRICE_LABEL = {
@@ -26,11 +24,19 @@ PRICE_LABEL = {
     "Paid": "付费",
     "Contact": "谈判",
 }
+# English-ish meta tokens for the mono row (directory convention)
+PRICE_META = {
+    "Free": "Free",
+    "Freemium": "Freemium",
+    "Paid": "Paid",
+    "Contact": "Contact",
+}
 
 
 def esc(s: str) -> str:
     return (
-        s.replace("&", "&amp;")
+        str(s)
+        .replace("&", "&amp;")
         .replace("<", "&lt;")
         .replace(">", "&gt;")
         .replace('"', "&quot;")
@@ -44,11 +50,29 @@ def href(path: str) -> str:
 
 
 def initial(name: str) -> str:
-    # Prefer Latin initial; else first CJK char
     for ch in name:
         if "A" <= ch.upper() <= "Z" or ch.isdigit():
             return ch.upper()
     return name[0]
+
+
+def host_label(url: str) -> str:
+    try:
+        host = urlparse(url).netloc.lower()
+        if host.startswith("www."):
+            host = host[4:]
+        return host or url
+    except Exception:
+        return url
+
+
+def meta_line(t: dict) -> str:
+    parts = [PRICE_META.get(t.get("pricing", ""), t.get("pricing", "") or "")]
+    if t.get("api"):
+        parts.append("API")
+    if t.get("mcp"):
+        parts.append("MCP")
+    return " / ".join(p for p in parts if p)
 
 
 def price_zh(p: str) -> str:
@@ -75,21 +99,24 @@ def head(title: str, description: str, canonical_path: str) -> str:
 """
 
 
-def header(active: str = "") -> str:
-    def nav(label: str, path: str, key: str) -> str:
-        cur = ' aria-current="page"' if active == key else ''
-        return f'<a href="{href(path)}"{cur}>{label}</a>'
-
+def header(show_search: bool = True) -> str:
+    search = ""
+    if show_search:
+        search = f"""<div class="header-search">
+      <span class="ico" aria-hidden="true">⌕</span>
+      <input data-search-input id="q-header" type="search" placeholder="搜索 AI 工具…" autocomplete="off" spellcheck="false" aria-label="搜索 AI 工具">
+    </div>"""
     return f"""<header class="site-header">
-  <div class="wrap inner">
-    <a class="brand" href="{href('/')}">
-      <span class="brand-mark" aria-hidden="true">AI</span>
-      <span>{esc(SITE['name'])}</span>
+  <div class="container bar">
+    <a class="brand" href="{href('/')}" aria-label="{esc(SITE['name'])} 首页">
+      <span class="brand-mark" aria-hidden="true">ai</span>
+      <span class="brand-name">{esc(SITE['name'])}</span>
     </a>
+    {search}
     <nav class="nav" aria-label="主导航">
-      {nav('首页', '/', 'home')}
-      {nav('分类', '/#categories', 'cats')}
-      {nav('关于', '/about/', 'about')}
+      <a href="{href('/#categories')}">分类</a>
+      <a href="{href('/about/')}">关于</a>
+      <a class="btn-ink" href="{href('/')}">全部工具</a>
     </nav>
   </div>
 </header>
@@ -98,41 +125,35 @@ def header(active: str = "") -> str:
 
 def footer() -> str:
     return f"""<footer class="site-footer">
-  <div class="wrap inner">
+  <div class="container inner">
     <div>
-      <strong>{esc(SITE['name'])}</strong>
-      <p style="margin:.4rem 0 0;max-width:36rem">独立非官方 AI 工具目录。与所列产品厂商无关，亦与 Best AI Things 或其他同名目录无关。描述依据公开信息自行撰写，价格与功能请以各工具官网为准。</p>
+      <div class="brand" style="margin-bottom:.6rem">
+        <span class="brand-mark" aria-hidden="true">ai</span>
+        <strong>{esc(SITE['name'])}</strong>
+      </div>
+      <p style="margin:0;max-width:34rem">独立非官方 AI 工具目录：按收录时间新到旧浏览，并标注公开可查的收费形态、API 与 MCP。与所列产品厂商无关，亦与 Best AI Things 或其他同名目录无关。描述自行撰写，请以各工具官网为准。</p>
     </div>
-    <div>
-      <a href="{href('/about/')}">关于本站</a>
+    <div class="foot-links">
+      <a href="{href('/')}">首页</a>
+      <a href="{href('/#categories')}">分类</a>
+      <a href="{href('/about/')}">关于</a>
     </div>
   </div>
 </footer>
+<script src="{href('/js/app.js')}" defer></script>
 </body>
 </html>
 """
 
 
-def tool_badges(t: dict, show_cat: bool = True) -> str:
-    bits = [f'<span class="badge price">{esc(price_zh(t.get("pricing", "")))}</span>']
-    if show_cat and t["category"] in CATEGORIES:
-        bits.append(
-            f'<span class="badge cat">{esc(CATEGORIES[t["category"]]["name"])}</span>'
-        )
-    if t.get("api"):
-        bits.append('<span class="badge api">API</span>')
-    if t.get("mcp"):
-        bits.append('<span class="badge mcp">MCP</span>')
-    return "".join(bits)
-
-
 def tool_card(t: dict) -> str:
-    cat = CATEGORIES.get(t["category"], {}).get("name", "")
+    cat = CATEGORIES.get(t["category"], {})
+    cat_name = cat.get("name", "")
     search = " ".join(
         [
             t["name"],
             t["summary"],
-            cat,
+            cat_name,
             t.get("pricing", ""),
             "api" if t.get("api") else "",
             "mcp" if t.get("mcp") else "",
@@ -141,84 +162,122 @@ def tool_card(t: dict) -> str:
     return f"""<a class="card" href="{href('/tool/' + t['slug'] + '/')}" data-tool
   data-search="{esc(search)}" data-pricing="{esc(t.get('pricing',''))}"
   data-api="{1 if t.get('api') else 0}" data-mcp="{1 if t.get('mcp') else 0}">
-  <div class="card-shot" aria-hidden="true">{esc(initial(t['name']))}</div>
+  <div class="card-top">
+    <span class="truncate">{esc(cat_name)}</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>{esc(initial(t['name']))}</span></div>
   <h3>{esc(t['name'])}</h3>
   <p class="blurb">{esc(t['summary'])}</p>
-  <div class="meta">{tool_badges(t)}</div>
+  <p class="meta-line">{esc(meta_line(t))}</p>
 </a>
+"""
+
+
+def counts() -> dict[str, int]:
+    c: dict[str, int] = defaultdict(int)
+    for t in TOOLS:
+        c[t["category"]] += 1
+    return c
+
+
+def browse_panels() -> str:
+    c = counts()
+    featured = [
+        "software-dev",
+        "ai-assistants",
+        "content",
+        "productivity",
+        "image",
+        "video",
+        "design",
+        "research",
+        "marketing",
+        "automation",
+    ]
+    feat_items = []
+    for slug in featured:
+        if slug not in CATEGORIES or not c.get(slug):
+            continue
+        cat = CATEGORIES[slug]
+        feat_items.append(
+            f'<li><a href="{href("/category/" + slug + "/")}">'
+            f'<span>{esc(cat["name"])}</span>'
+            f'<span class="count">{c[slug]}</span></a></li>'
+        )
+    all_items = []
+    for cat in DATA["categories"]:
+        n = c.get(cat["slug"], 0)
+        if not n:
+            continue
+        all_items.append(
+            f'<li><a href="{href("/category/" + cat["slug"] + "/")}">'
+            f'<span>{esc(cat["name"])}</span>'
+            f'<span class="count">{n}</span></a></li>'
+        )
+    return f"""<section class="browse container" id="categories" aria-label="分类浏览">
+  <div class="browse-panel">
+    <h2>热门分类</h2>
+    <ul>{''.join(feat_items)}</ul>
+    <a class="all" href="#directory">查看下方全部工具</a>
+  </div>
+  <div class="browse-panel">
+    <h2>全部分类</h2>
+    <ul>{''.join(all_items)}</ul>
+  </div>
+</section>
+"""
+
+
+def filter_bar(tools: list, prefix: str = "") -> str:
+    n = len(tools)
+    n_free = sum(1 for t in tools if t.get("pricing") in ("Free", "Freemium"))
+    n_freemium = sum(1 for t in tools if t.get("pricing") == "Freemium")
+    n_paid = sum(1 for t in tools if t.get("pricing") == "Paid")
+    n_api = sum(1 for t in tools if t.get("api"))
+    n_mcp = sum(1 for t in tools if t.get("mcp"))
+    return f"""<div class="filters" role="group" aria-label="筛选">
+  <button type="button" class="chip active" data-filter="all">全部 <span class="n">{n}</span></button>
+  <button type="button" class="chip" data-filter="free">免费/增值 <span class="n">{n_free}</span></button>
+  <button type="button" class="chip" data-filter="freemium">Freemium <span class="n">{n_freemium}</span></button>
+  <button type="button" class="chip" data-filter="paid">付费 <span class="n">{n_paid}</span></button>
+  <button type="button" class="chip" data-filter="api">有 API <span class="n">{n_api}</span></button>
+  <button type="button" class="chip" data-filter="mcp">有 MCP <span class="n">{n_mcp}</span></button>
+</div>
 """
 
 
 def build_home() -> None:
     cards = "\n".join(tool_card(t) for t in TOOLS_SORTED)
-    cat_tiles = []
-    counts = defaultdict(int)
-    for t in TOOLS:
-        counts[t["category"]] += 1
-    for c in DATA["categories"]:
-        n = counts.get(c["slug"], 0)
-        if n == 0:
-            continue
-        cat_tiles.append(
-            f"""<a class="cat-tile" href="{href('/category/' + c['slug'] + '/')}">
-  <strong>{esc(c['name'])}</strong>
-  <span>{n} 个工具 · {esc(c['desc'])}</span>
-</a>"""
-        )
-
+    n = len(TOOLS)
     html = (
         head(f"{SITE['name']} · {SITE['tagline']}", SITE["description"], "/")
-        + header("home")
+        + header(True)
         + f"""
-<main>
-  <section class="hero wrap">
-    <h1>{esc(SITE['name'])}</h1>
-    <p>{esc(SITE['description'])}</p>
-    <div class="hero-stats">
-      <span class="stat-pill"><strong>{len(TOOLS)}</strong> 款工具</span>
-      <span class="stat-pill"><strong>{len([c for c in DATA['categories'] if counts[c['slug']]])}</strong> 个分类</span>
-      <span class="stat-pill">浅色流光 · 纯静态站</span>
-    </div>
-    <div class="controls">
-      <label class="search" for="q">
-        <span aria-hidden="true">⌕</span>
-        <input id="q" type="search" placeholder="搜索工具名称或用途…" autocomplete="off">
-      </label>
-      <div class="filter-row" role="group" aria-label="筛选">
-        <button type="button" class="chip active" data-filter="all">全部</button>
-        <button type="button" class="chip" data-filter="free">免费 / 免费增值</button>
-        <button type="button" class="chip" data-filter="api">有 API</button>
-        <button type="button" class="chip" data-filter="mcp">有 MCP</button>
-      </div>
+<main class="grow">
+  <section class="hero container">
+    <h1>值得先看一眼的 AI 工具</h1>
+    <p class="sub">手选目录共 <strong>{n}</strong> 款，按收录时间<strong>新到旧</strong>排列；卡片上标注收费形态、API 与 MCP。</p>
+    <div class="mobile-search">
+      <label class="sr-only" for="q-mobile">搜索</label>
+      <input data-search-input id="q-mobile" type="search" placeholder="搜索 AI 工具…" autocomplete="off">
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="newest">
-    <div class="section-head">
-      <div>
-        <h2 id="newest">工具一览</h2>
-        <p>按收录时间新到旧 · 可搜索与筛选</p>
-      </div>
+  {browse_panels()}
+
+  <section class="container" id="directory" style="padding:1.5rem 0 3rem" aria-labelledby="dir-label">
+    <div class="section-label">
+      <h2 id="dir-label">最新收录</h2>
+      <span style="font-size:.85rem;color:var(--muted)">{n} tools</span>
     </div>
-    <div class="grid" id="tool-grid">
+    {filter_bar(TOOLS_SORTED)}
+    <div class="tool-grid" id="tool-grid">
       {cards}
     </div>
     <p id="empty" class="empty hidden">没有匹配的工具，换个关键词试试。</p>
   </section>
-
-  <section class="section wrap" id="categories" aria-labelledby="cats">
-    <div class="section-head">
-      <div>
-        <h2 id="cats">按分类浏览</h2>
-        <p>从场景出发挑工具</p>
-      </div>
-    </div>
-    <div class="cat-wall">
-      {''.join(cat_tiles)}
-    </div>
-  </section>
 </main>
-<script src="{href('/js/app.js')}" defer></script>
 """
         + footer()
     )
@@ -230,16 +289,15 @@ def build_about() -> None:
     d.mkdir(parents=True, exist_ok=True)
     html = (
         head(f"关于 · {SITE['name']}", SITE["description"], "/about/")
-        + header("about")
+        + header(False)
         + f"""
-<main class="wrap">
-  <article class="about-card">
+<main class="grow">
+  <article class="about-card container">
     <h1>关于 {esc(SITE['name'])}</h1>
     <p>{esc(SITE['description'])}</p>
-    <p>本站是一份<strong>手选、可持续扩充</strong>的中文 AI 工具目录：每条都写清它大致做什么、公开可查的收费形态，以及是否常见地提供 API / MCP。我们不爬取、不搬运其他目录的文案或截图，也不伪造评分与用户量。</p>
-    <p>链接一律指向各工具官方站点。本站与所列产品<strong>无隶属、无背书</strong>；亦与 Best AI Things 或其他同类站点<strong>无关联</strong>。功能与价格可能随时变化，请以官网为准。</p>
-    <p>技术上这是一个托管在 GitHub Pages 上的纯静态站，数据放在 JSON 里，方便以后继续加工具。</p>
-    <p><a class="btn btn-primary" href="{href('/')}">返回首页</a></p>
+    <p>本站是一份<strong>手选、可持续扩充</strong>的中文 AI 工具目录：布局参考常见「目录型」站点的信息架构（首页网格 → 分类 → 工具详情），文案与品牌均为原创。我们不爬取、不搬运其他目录的介绍或截图，也不伪造评分与用户量。</p>
+    <p>链接一律指向各工具官方站点。本站与所列产品<strong>无隶属、无背书</strong>；亦与 Best AI Things 或其他同类站点<strong>无关联</strong>。</p>
+    <p><a class="btn btn-ink" href="{href('/')}">返回目录</a></p>
   </article>
 </main>
 """
@@ -260,27 +318,45 @@ def build_categories() -> None:
         d = OUT / "category" / slug
         d.mkdir(parents=True, exist_ok=True)
         cards = "\n".join(tool_card(t) for t in tools)
-        html = (
-            head(
-                f"{cat['name']} · {SITE['name']}",
-                cat["desc"],
-                f"/category/{slug}/",
+        # mini category nav
+        c = counts()
+        nav_items = []
+        for other in DATA["categories"]:
+            n = c.get(other["slug"], 0)
+            if not n:
+                continue
+            active = ' aria-current="page"' if other["slug"] == slug else ""
+            nav_items.append(
+                f'<a href="{href("/category/" + other["slug"] + "/")}"{active}>'
+                f'{esc(other["name"])} <span class="count">{n}</span></a>'
             )
-            + header("cats")
+        html = (
+            head(f"{cat['name']} · {SITE['name']}", cat["desc"], f"/category/{slug}/")
+            + header(True)
             + f"""
-<main class="wrap">
-  <nav class="breadcrumb" aria-label="面包屑">
-    <a href="{href('/')}">首页</a> <span>/</span> <span>{esc(cat['name'])}</span>
-  </nav>
-  <section class="section" style="padding-top:0">
-    <div class="section-head">
-      <div>
-        <h2>{esc(cat['name'])}</h2>
-        <p>{esc(cat['desc'])} · 共 {len(tools)} 个工具</p>
-      </div>
+<main class="grow">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="{href('/')}">首页</a> <span>/</span>
+      <span class="current">{esc(cat['name'])}</span>
+    </nav>
+    <header class="cat-head">
+      <h1>{esc(cat['name'])}</h1>
+      <p class="sub">AI 工具，新到旧 · {esc(cat['desc'])} · 共 {len(tools)} 个</p>
+    </header>
+    <div class="browse-panel" style="margin-bottom:1.25rem">
+      <h2>Categories</h2>
+      <ul>
+        <li><a href="{href('/')}">全部 <span class="count">{len(TOOLS)}</span></a></li>
+        {''.join(f'<li>{x}</li>' for x in nav_items)}
+      </ul>
     </div>
-    <div class="grid">{cards}</div>
-  </section>
+    {filter_bar(tools)}
+    <div class="tool-grid" id="tool-grid" style="margin-bottom:3rem">
+      {cards}
+    </div>
+    <p id="empty" class="empty hidden">没有匹配的工具。</p>
+  </div>
 </main>
 """
             + footer()
@@ -294,48 +370,73 @@ def build_tools() -> None:
         d.mkdir(parents=True, exist_ok=True)
         cat = CATEGORIES.get(t["category"], {"name": t["category"], "slug": t["category"]})
         platforms = "、".join(t.get("platforms") or []) or "—"
-        api_txt = "有" if t.get("api") else "未见公开 / 未收录"
-        mcp_txt = "有" if t.get("mcp") else "未见公开 / 未收录"
+        api_txt = "Yes" if t.get("api") else "—"
+        mcp_txt = "Yes" if t.get("mcp") else "—"
+        site = host_label(t["url"])
         html = (
-            head(
-                f"{t['name']} · {SITE['name']}",
-                t["summary"],
-                f"/tool/{t['slug']}/",
-            )
-            + header("")
+            head(f"{t['name']} · {SITE['name']}", t["summary"], f"/tool/{t['slug']}/")
+            + header(False)
             + f"""
-<main class="wrap">
-  <nav class="breadcrumb" aria-label="面包屑">
-    <a href="{href('/')}">首页</a> <span>/</span>
-    <a href="{href('/category/' + cat['slug'] + '/')}">{esc(cat['name'])}</a> <span>/</span>
-    <span>{esc(t['name'])}</span>
-  </nav>
+<main class="grow">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="{href('/')}">首页</a> <span>/</span>
+      <a href="{href('/category/' + cat['slug'] + '/')}">{esc(cat['name'])}</a> <span>/</span>
+      <span class="current">{esc(t['name'])}</span>
+    </nav>
+  </div>
   <section class="tool-hero">
-    <div class="card-shot" aria-hidden="true">{esc(initial(t['name']))}</div>
-    <div>
-      <h1>{esc(t['name'])}</h1>
-      <p class="lede">{esc(t['summary'])}</p>
-      <div class="meta">{tool_badges(t)}</div>
-      <div class="actions">
-        <a class="btn btn-primary" href="{esc(t['url'])}" rel="noopener noreferrer" target="_blank">访问官网</a>
-        <a class="btn btn-ghost" href="{href('/category/' + cat['slug'] + '/')}">同分类更多</a>
+    <div class="container" style="display:contents">
+      <div class="container" style="display:grid;gap:2rem;grid-column:1/-1">
+        <div class="tool-hero" style="border:0;padding:1.75rem 0 2.5rem;display:grid;gap:2rem;{''}">
+        </div>
       </div>
     </div>
   </section>
-  <article class="prose">
-    <h2>它是做什么的</h2>
-    <p>{esc(t['body'])}</p>
-    <dl class="kv">
-      <div><dt>收费形态</dt><dd>{esc(price_zh(t.get('pricing','')))}</dd></div>
-      <div><dt>平台</dt><dd>{esc(platforms)}</dd></div>
-      <div><dt>公开 API</dt><dd>{api_txt}</dd></div>
-      <div><dt>MCP</dt><dd>{mcp_txt}</dd></div>
-    </dl>
-    <p style="margin-top:1.25rem;font-size:.9rem;color:var(--muted)">信息可能滞后。是否收费、是否提供 API/MCP，请以
-      <a href="{esc(t['url'])}" rel="noopener noreferrer" target="_blank">官方站点</a> 为准。
-    </p>
-  </article>
-  <p style="margin:1.5rem 0 3rem"><a href="{href('/')}">← 返回目录</a></p>
+</main>
+"""
+        )
+        # cleaner structure without nested mess
+        html = (
+            head(f"{t['name']} · {SITE['name']}", t["summary"], f"/tool/{t['slug']}/")
+            + header(False)
+            + f"""
+<main class="grow">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="{href('/')}">首页</a> <span>/</span>
+      <a href="{href('/category/' + cat['slug'] + '/')}">{esc(cat['name'])}</a> <span>/</span>
+      <span class="current">{esc(t['name'])}</span>
+    </nav>
+    <section class="tool-hero">
+      <div>
+        <h1>{esc(t['name'])}</h1>
+        <p class="lede">{esc(t['summary'])}</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="{esc(t['url'])}" rel="noopener noreferrer" target="_blank">访问 {esc(site)}</a>
+          <a class="btn btn-ghost" href="{href('/category/' + cat['slug'] + '/')}">同分类</a>
+        </div>
+      </div>
+      <dl class="meta-box">
+        <div class="row"><dt>Website</dt><dd><a href="{esc(t['url'])}" rel="noopener noreferrer" target="_blank">{esc(site)}</a></dd></div>
+        <div class="row"><dt>Category</dt><dd><a href="{href('/category/' + cat['slug'] + '/')}">{esc(cat['name'])}</a></dd></div>
+        <div class="row"><dt>Pricing</dt><dd>{esc(price_zh(t.get('pricing','')))} <span style="color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.06em">({esc(PRICE_META.get(t.get('pricing',''), t.get('pricing','')))})</span></dd></div>
+        <div class="row"><dt>API</dt><dd>{api_txt}</dd></div>
+        <div class="row"><dt>MCP</dt><dd>{mcp_txt}</dd></div>
+        <div class="row"><dt>Platforms</dt><dd>{esc(platforms)}</dd></div>
+      </dl>
+    </section>
+    <section class="tool-body">
+      <div class="tool-shot" aria-hidden="true"><span>{esc(initial(t['name']))}</span></div>
+      <article class="prose">
+        <h2>What it does</h2>
+        <p>{esc(t['body'])}</p>
+        <p style="margin-top:1.25rem;font-size:.9rem;color:var(--muted)">信息可能滞后，请以
+          <a href="{esc(t['url'])}" rel="noopener noreferrer" target="_blank">官方站点</a> 为准。
+        </p>
+      </article>
+    </section>
+  </div>
 </main>
 """
             + footer()
@@ -352,21 +453,6 @@ def copy_assets() -> None:
         shutil.copytree(src, dst)
 
 
-def write_workflow_and_readme() -> None:
-    # workflow lives at repo root (outside site/) — written by deploy step
-    readme = f"""# {SITE['name']}
-
-{SITE['description']}
-
-- 本地预览：打开 `site/index.html` 前请用静态服务器，并注意 GitHub Pages 的 base path 为 `{BASE}/`。
-- 数据：`data/tools.json`
-- 重新生成页面：`python3 scripts/build.py`
-
-Live: https://good1uck.github.io{BASE}/
-"""
-    (OUT / "README.md").write_text(readme, encoding="utf-8")
-
-
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -376,9 +462,20 @@ def main() -> None:
     build_about()
     build_categories()
     build_tools()
-    write_workflow_and_readme()
-    pages = list(OUT.rglob("*.html"))
-    print(f"built {len(pages)} html files → {OUT}")
+    readme = f"""# {SITE['name']}
+
+{SITE['description']}
+
+- 数据：`data/tools.json`
+- 生成：`python3 scripts/build.py`
+- Live: https://good1uck.github.io{BASE}/
+"""
+    (OUT / "README.md").write_text(readme, encoding="utf-8")
+    shutil.copy2(ROOT / "scripts" / "build.py", OUT / "scripts" / "build.py") if False else None
+    # keep scripts in output for maintainability
+    (OUT / "scripts").mkdir(exist_ok=True)
+    shutil.copy2(ROOT / "scripts" / "build.py", OUT / "scripts" / "build.py")
+    print(f"built {len(list(OUT.rglob('*.html')))} html → {OUT}")
 
 
 if __name__ == "__main__":
