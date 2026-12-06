@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build:html": "python3 scripts/build.py",
-    "build:css": "tailwindcss -i ./styles/input.css -o ./site/css/style.css --minify",
+    "build:html": "python scripts/build.py",
+    "build:css": "tailwindcss -i ./styles/input.css -o ./css/style.css --minify",
     "build": "npm run build:html && npm run build:css"
   },
   "keywords": [],
