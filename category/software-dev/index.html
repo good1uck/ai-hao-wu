@@ -15,132 +15,200 @@
 <body>
 <div class="aurora" aria-hidden="true"></div>
 <header class="site-header">
-  <div class="wrap inner">
-    <a class="brand" href="/ai-hao-wu/">
-      <span class="brand-mark" aria-hidden="true">AI</span>
-      <span>AI 好物</span>
+  <div class="container bar">
+    <a class="brand" href="/ai-hao-wu/" aria-label="AI 好物 首页">
+      <span class="brand-mark" aria-hidden="true">ai</span>
+      <span class="brand-name">AI 好物</span>
     </a>
+    <div class="header-search">
+      <span class="ico" aria-hidden="true">⌕</span>
+      <input data-search-input id="q-header" type="search" placeholder="搜索 AI 工具…" autocomplete="off" spellcheck="false" aria-label="搜索 AI 工具">
+    </div>
     <nav class="nav" aria-label="主导航">
-      <a href="/ai-hao-wu/">首页</a>
-      <a href="/ai-hao-wu/#categories" aria-current="page">分类</a>
+      <a href="/ai-hao-wu/#categories">分类</a>
       <a href="/ai-hao-wu/about/">关于</a>
+      <a class="btn-ink" href="/ai-hao-wu/">全部工具</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <nav class="breadcrumb" aria-label="面包屑">
-    <a href="/ai-hao-wu/">首页</a> <span>/</span> <span>软件开发</span>
-  </nav>
-  <section class="section" style="padding-top:0">
-    <div class="section-head">
-      <div>
-        <h2>软件开发</h2>
-        <p>写代码、审代码、搭应用 · 共 10 个工具</p>
-      </div>
+<main class="grow">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/ai-hao-wu/">首页</a> <span>/</span>
+      <span class="current">软件开发</span>
+    </nav>
+    <header class="cat-head">
+      <h1>软件开发</h1>
+      <p class="sub">AI 工具，新到旧 · 写代码、审代码、搭应用 · 共 10 个</p>
+    </header>
+    <div class="browse-panel" style="margin-bottom:1.25rem">
+      <h2>Categories</h2>
+      <ul>
+        <li><a href="/ai-hao-wu/">全部 <span class="count">79</span></a></li>
+        <li><a href="/ai-hao-wu/category/ai-assistants/">AI 助手 <span class="count">10</span></a></li><li><a href="/ai-hao-wu/category/software-dev/" aria-current="page">软件开发 <span class="count">10</span></a></li><li><a href="/ai-hao-wu/category/image/">图像 <span class="count">7</span></a></li><li><a href="/ai-hao-wu/category/video/">视频 <span class="count">7</span></a></li><li><a href="/ai-hao-wu/category/voice/">语音 <span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/content/">内容创作 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/productivity/">生产力 <span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/research/">研究 <span class="count">5</span></a></li><li><a href="/ai-hao-wu/category/design/">设计 <span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/marketing/">营销 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/meetings/">会议转写 <span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/music/">音乐 <span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/presentations/">演示文稿 <span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/translation/">翻译 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/automation/">自动化 <span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/data/">数据 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/education/">教育 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/customer-support/">客户支持 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/sales/">销售 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/security/">安全 <span class="count">2</span></a></li>
+      </ul>
     </div>
-    <div class="grid"><a class="card" href="/ai-hao-wu/tool/cursor/" data-tool
+    <div class="filters" role="group" aria-label="筛选">
+  <button type="button" class="chip active" data-filter="all">全部 <span class="n">10</span></button>
+  <button type="button" class="chip" data-filter="free">免费/增值 <span class="n">8</span></button>
+  <button type="button" class="chip" data-filter="freemium">Freemium <span class="n">8</span></button>
+  <button type="button" class="chip" data-filter="paid">付费 <span class="n">2</span></button>
+  <button type="button" class="chip" data-filter="api">有 API <span class="n">4</span></button>
+  <button type="button" class="chip" data-filter="mcp">有 MCP <span class="n">2</span></button>
+</div>
+
+    <div class="tool-grid" id="tool-grid" style="margin-bottom:3rem">
+      <a class="card" href="/ai-hao-wu/tool/cursor/" data-tool
   data-search="cursor 面向 ai 结对编程的代码编辑器，改代码、读仓库都很顺手。 软件开发 freemium  mcp" data-pricing="Freemium"
   data-api="0" data-mcp="1">
-  <div class="card-shot" aria-hidden="true">C</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>C</span></div>
   <h3>Cursor</h3>
   <p class="blurb">面向 AI 结对编程的代码编辑器，改代码、读仓库都很顺手。</p>
-  <div class="meta"><span class="badge price">免费增值</span><span class="badge cat">软件开发</span><span class="badge mcp">MCP</span></div>
+  <p class="meta-line">Freemium / MCP</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/github-copilot/" data-tool
   data-search="github copilot github 的 ai 编程助手，补全、聊天与 pr 辅助一体。 软件开发 paid  " data-pricing="Paid"
   data-api="0" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">G</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>G</span></div>
   <h3>GitHub Copilot</h3>
   <p class="blurb">GitHub 的 AI 编程助手，补全、聊天与 PR 辅助一体。</p>
-  <div class="meta"><span class="badge price">付费</span><span class="badge cat">软件开发</span></div>
+  <p class="meta-line">Paid</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/windsurf/" data-tool
   data-search="windsurf codeium 团队的 ai ide，强调代理式改代码与级联编辑。 软件开发 freemium  mcp" data-pricing="Freemium"
   data-api="0" data-mcp="1">
-  <div class="card-shot" aria-hidden="true">W</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>W</span></div>
   <h3>Windsurf</h3>
   <p class="blurb">Codeium 团队的 AI IDE，强调代理式改代码与级联编辑。</p>
-  <div class="meta"><span class="badge price">免费增值</span><span class="badge cat">软件开发</span><span class="badge mcp">MCP</span></div>
+  <p class="meta-line">Freemium / MCP</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/v0/" data-tool
   data-search="v0 vercel 的 ui 生成工具，用自然语言快速出前端界面。 软件开发 freemium api " data-pricing="Freemium"
   data-api="1" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">V</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>V</span></div>
   <h3>v0</h3>
   <p class="blurb">Vercel 的 UI 生成工具，用自然语言快速出前端界面。</p>
-  <div class="meta"><span class="badge price">免费增值</span><span class="badge cat">软件开发</span><span class="badge api">API</span></div>
+  <p class="meta-line">Freemium / API</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/replit-agent/" data-tool
   data-search="replit agent 浏览器里写跑部署的一站式环境，带 ai 搭项目能力。 软件开发 freemium api " data-pricing="Freemium"
   data-api="1" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">R</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>R</span></div>
   <h3>Replit Agent</h3>
   <p class="blurb">浏览器里写跑部署的一站式环境，带 AI 搭项目能力。</p>
-  <div class="meta"><span class="badge price">免费增值</span><span class="badge cat">软件开发</span><span class="badge api">API</span></div>
+  <p class="meta-line">Freemium / API</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/huggingface/" data-tool
   data-search="hugging face 模型、数据集与 spaces 的开源 ai 社区与托管平台。 软件开发 freemium api " data-pricing="Freemium"
   data-api="1" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">H</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>H</span></div>
   <h3>Hugging Face</h3>
   <p class="blurb">模型、数据集与 Spaces 的开源 AI 社区与托管平台。</p>
-  <div class="meta"><span class="badge price">免费增值</span><span class="badge cat">软件开发</span><span class="badge api">API</span></div>
+  <p class="meta-line">Freemium / API</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/replicate/" data-tool
   data-search="replicate 按次计费运行开源模型的云 api，省去自己管 gpu。 软件开发 paid api " data-pricing="Paid"
   data-api="1" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">R</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>R</span></div>
   <h3>Replicate</h3>
   <p class="blurb">按次计费运行开源模型的云 API，省去自己管 GPU。</p>
-  <div class="meta"><span class="badge price">付费</span><span class="badge cat">软件开发</span><span class="badge api">API</span></div>
+  <p class="meta-line">Paid / API</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/phind/" data-tool
   data-search="phind 偏开发者搜索与答疑的 ai 引擎，贴代码场景。 软件开发 freemium  " data-pricing="Freemium"
   data-api="0" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">P</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>P</span></div>
   <h3>Phind</h3>
   <p class="blurb">偏开发者搜索与答疑的 AI 引擎，贴代码场景。</p>
-  <div class="meta"><span class="badge price">免费增值</span><span class="badge cat">软件开发</span></div>
+  <p class="meta-line">Freemium</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/tabnine/" data-tool
   data-search="tabnine 可私有化部署取向的代码补全助手，强调代码不出域。 软件开发 freemium  " data-pricing="Freemium"
   data-api="0" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">T</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>T</span></div>
   <h3>Tabnine</h3>
   <p class="blurb">可私有化部署取向的代码补全助手，强调代码不出域。</p>
-  <div class="meta"><span class="badge price">免费增值</span><span class="badge cat">软件开发</span></div>
+  <p class="meta-line">Freemium</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/amazon-q-developer/" data-tool
   data-search="amazon q developer aws 的开发者助手，补全之外也能帮搞云资源。 软件开发 freemium  " data-pricing="Freemium"
   data-api="0" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">A</div>
+  <div class="card-top">
+    <span class="truncate">软件开发</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>A</span></div>
   <h3>Amazon Q Developer</h3>
   <p class="blurb">AWS 的开发者助手，补全之外也能帮搞云资源。</p>
-  <div class="meta"><span class="badge price">免费增值</span><span class="badge cat">软件开发</span></div>
+  <p class="meta-line">Freemium</p>
 </a>
-</div>
-  </section>
+
+    </div>
+    <p id="empty" class="empty hidden">没有匹配的工具。</p>
+  </div>
 </main>
 <footer class="site-footer">
-  <div class="wrap inner">
+  <div class="container inner">
     <div>
-      <strong>AI 好物</strong>
-      <p style="margin:.4rem 0 0;max-width:36rem">独立非官方 AI 工具目录。与所列产品厂商无关，亦与 Best AI Things 或其他同名目录无关。描述依据公开信息自行撰写，价格与功能请以各工具官网为准。</p>
+      <div class="brand" style="margin-bottom:.6rem">
+        <span class="brand-mark" aria-hidden="true">ai</span>
+        <strong>AI 好物</strong>
+      </div>
+      <p style="margin:0;max-width:34rem">独立非官方 AI 工具目录：按收录时间新到旧浏览，并标注公开可查的收费形态、API 与 MCP。与所列产品厂商无关，亦与 Best AI Things 或其他同名目录无关。描述自行撰写，请以各工具官网为准。</p>
     </div>
-    <div>
-      <a href="/ai-hao-wu/about/">关于本站</a>
+    <div class="foot-links">
+      <a href="/ai-hao-wu/">首页</a>
+      <a href="/ai-hao-wu/#categories">分类</a>
+      <a href="/ai-hao-wu/about/">关于</a>
     </div>
   </div>
 </footer>
+<script src="/ai-hao-wu/js/app.js" defer></script>
 </body>
 </html>

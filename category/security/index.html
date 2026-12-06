@@ -15,60 +15,96 @@
 <body>
 <div class="aurora" aria-hidden="true"></div>
 <header class="site-header">
-  <div class="wrap inner">
-    <a class="brand" href="/ai-hao-wu/">
-      <span class="brand-mark" aria-hidden="true">AI</span>
-      <span>AI 好物</span>
+  <div class="container bar">
+    <a class="brand" href="/ai-hao-wu/" aria-label="AI 好物 首页">
+      <span class="brand-mark" aria-hidden="true">ai</span>
+      <span class="brand-name">AI 好物</span>
     </a>
+    <div class="header-search">
+      <span class="ico" aria-hidden="true">⌕</span>
+      <input data-search-input id="q-header" type="search" placeholder="搜索 AI 工具…" autocomplete="off" spellcheck="false" aria-label="搜索 AI 工具">
+    </div>
     <nav class="nav" aria-label="主导航">
-      <a href="/ai-hao-wu/">首页</a>
-      <a href="/ai-hao-wu/#categories" aria-current="page">分类</a>
+      <a href="/ai-hao-wu/#categories">分类</a>
       <a href="/ai-hao-wu/about/">关于</a>
+      <a class="btn-ink" href="/ai-hao-wu/">全部工具</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <nav class="breadcrumb" aria-label="面包屑">
-    <a href="/ai-hao-wu/">首页</a> <span>/</span> <span>安全</span>
-  </nav>
-  <section class="section" style="padding-top:0">
-    <div class="section-head">
-      <div>
-        <h2>安全</h2>
-        <p>安全检测与合规辅助 · 共 2 个工具</p>
-      </div>
+<main class="grow">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/ai-hao-wu/">首页</a> <span>/</span>
+      <span class="current">安全</span>
+    </nav>
+    <header class="cat-head">
+      <h1>安全</h1>
+      <p class="sub">AI 工具，新到旧 · 安全检测与合规辅助 · 共 2 个</p>
+    </header>
+    <div class="browse-panel" style="margin-bottom:1.25rem">
+      <h2>Categories</h2>
+      <ul>
+        <li><a href="/ai-hao-wu/">全部 <span class="count">79</span></a></li>
+        <li><a href="/ai-hao-wu/category/ai-assistants/">AI 助手 <span class="count">10</span></a></li><li><a href="/ai-hao-wu/category/software-dev/">软件开发 <span class="count">10</span></a></li><li><a href="/ai-hao-wu/category/image/">图像 <span class="count">7</span></a></li><li><a href="/ai-hao-wu/category/video/">视频 <span class="count">7</span></a></li><li><a href="/ai-hao-wu/category/voice/">语音 <span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/content/">内容创作 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/productivity/">生产力 <span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/research/">研究 <span class="count">5</span></a></li><li><a href="/ai-hao-wu/category/design/">设计 <span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/marketing/">营销 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/meetings/">会议转写 <span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/music/">音乐 <span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/presentations/">演示文稿 <span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/translation/">翻译 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/automation/">自动化 <span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/data/">数据 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/education/">教育 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/customer-support/">客户支持 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/sales/">销售 <span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/security/" aria-current="page">安全 <span class="count">2</span></a></li>
+      </ul>
     </div>
-    <div class="grid"><a class="card" href="/ai-hao-wu/tool/snyk-deepcode/" data-tool
+    <div class="filters" role="group" aria-label="筛选">
+  <button type="button" class="chip active" data-filter="all">全部 <span class="n">2</span></button>
+  <button type="button" class="chip" data-filter="free">免费/增值 <span class="n">1</span></button>
+  <button type="button" class="chip" data-filter="freemium">Freemium <span class="n">1</span></button>
+  <button type="button" class="chip" data-filter="paid">付费 <span class="n">1</span></button>
+  <button type="button" class="chip" data-filter="api">有 API <span class="n">1</span></button>
+  <button type="button" class="chip" data-filter="mcp">有 MCP <span class="n">0</span></button>
+</div>
+
+    <div class="tool-grid" id="tool-grid" style="margin-bottom:3rem">
+      <a class="card" href="/ai-hao-wu/tool/snyk-deepcode/" data-tool
   data-search="snyk code 开发阶段的 ai/静态分析安全扫描，找漏洞更早。 安全 freemium api " data-pricing="Freemium"
   data-api="1" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">S</div>
+  <div class="card-top">
+    <span class="truncate">安全</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>S</span></div>
   <h3>Snyk Code</h3>
   <p class="blurb">开发阶段的 AI/静态分析安全扫描，找漏洞更早。</p>
-  <div class="meta"><span class="badge price">免费增值</span><span class="badge cat">安全</span><span class="badge api">API</span></div>
+  <p class="meta-line">Freemium / API</p>
 </a>
 
 <a class="card" href="/ai-hao-wu/tool/github-advanced-security-ai/" data-tool
   data-search="github copilot autofix / 安全向能力 在代码扫描告警上给出 ai 修复建议（企业安全套件相关）。 安全 paid  " data-pricing="Paid"
   data-api="0" data-mcp="0">
-  <div class="card-shot" aria-hidden="true">G</div>
+  <div class="card-top">
+    <span class="truncate">安全</span>
+    <span class="ext" aria-hidden="true">↗</span>
+  </div>
+  <div class="card-shot" aria-hidden="true"><span>G</span></div>
   <h3>GitHub Copilot Autofix / 安全向能力</h3>
   <p class="blurb">在代码扫描告警上给出 AI 修复建议（企业安全套件相关）。</p>
-  <div class="meta"><span class="badge price">付费</span><span class="badge cat">安全</span></div>
+  <p class="meta-line">Paid</p>
 </a>
-</div>
-  </section>
+
+    </div>
+    <p id="empty" class="empty hidden">没有匹配的工具。</p>
+  </div>
 </main>
 <footer class="site-footer">
-  <div class="wrap inner">
+  <div class="container inner">
     <div>
-      <strong>AI 好物</strong>
-      <p style="margin:.4rem 0 0;max-width:36rem">独立非官方 AI 工具目录。与所列产品厂商无关，亦与 Best AI Things 或其他同名目录无关。描述依据公开信息自行撰写，价格与功能请以各工具官网为准。</p>
+      <div class="brand" style="margin-bottom:.6rem">
+        <span class="brand-mark" aria-hidden="true">ai</span>
+        <strong>AI 好物</strong>
+      </div>
+      <p style="margin:0;max-width:34rem">独立非官方 AI 工具目录：按收录时间新到旧浏览，并标注公开可查的收费形态、API 与 MCP。与所列产品厂商无关，亦与 Best AI Things 或其他同名目录无关。描述自行撰写，请以各工具官网为准。</p>
     </div>
-    <div>
-      <a href="/ai-hao-wu/about/">关于本站</a>
+    <div class="foot-links">
+      <a href="/ai-hao-wu/">首页</a>
+      <a href="/ai-hao-wu/#categories">分类</a>
+      <a href="/ai-hao-wu/about/">关于</a>
     </div>
   </div>
 </footer>
+<script src="/ai-hao-wu/js/app.js" defer></script>
 </body>
 </html>
