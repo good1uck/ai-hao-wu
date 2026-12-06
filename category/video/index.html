@@ -64,20 +64,20 @@
 </header>
 
 <main class="grow">
-  <div class="mx-auto max-w-shell px-4 pb-16 pt-6 sm:px-6">
-    <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
+  <div class="mx-auto max-w-shell px-4 pb-16 pt-4 sm:px-6 sm:pt-5">
+    <nav class="mb-3 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
       <a class="hover:text-ink no-underline" href="/ai-hao-wu/">首页</a>
       <span>/</span>
       <span class="text-ink">视频</span>
     </nav>
     <h1 class="m-0 text-lg font-semibold tracking-tight sm:text-xl">视频</h1>
-    <p class="mt-1 text-sm text-mute">文生视频、剪辑与数字人 · <span class="font-mono tabular-nums">7</span> 个工具</p>
-    <div class="my-5"><div class="flex flex-wrap gap-1.5" role="group" aria-label="筛选">
-  <button type="button" class="chip chip-active" data-group="filter" data-filter="all">全部 <span class="font-mono text-[10px] opacity-70">7</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="free">免费/增值 <span class="font-mono text-[10px] opacity-70">6</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="paid">付费 <span class="font-mono text-[10px] opacity-70">1</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="api">有 API <span class="font-mono text-[10px] opacity-70">5</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="mcp">有 MCP <span class="font-mono text-[10px] opacity-70">0</span></button>
+    <p class="mt-1 text-[13px] leading-snug text-mute">文生视频、剪辑与数字人 · <span class="font-mono tabular-nums">7</span> 个工具</p>
+    <div class="mb-4 mt-3"><div class="seg-bar" role="group" aria-label="筛选">
+  <button type="button" class="seg chip-active" data-group="filter" data-filter="all">全部 <span class="chip-count">7</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="free">免费/增值 <span class="chip-count">6</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="paid">付费 <span class="chip-count">1</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="api">有 API <span class="chip-count">5</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="mcp">有 MCP <span class="chip-count">0</span></button>
 </div></div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="tool-list">
       <a class="card-link no-underline" href="/ai-hao-wu/tool/runway/" data-tool
@@ -85,13 +85,13 @@
   data-api="1" data-mcp="0"
   data-category="video">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">R</span>
+    <span class="mono-mark" aria-hidden="true">R</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Runway</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">文生视频与视频编辑平台，创作者与广告团队常用。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">视频</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">视频</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/pika/" data-tool
@@ -99,13 +99,13 @@
   data-api="0" data-mcp="0"
   data-category="video">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">P</span>
+    <span class="mono-mark" aria-hidden="true">P</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Pika</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">轻松出短视频的 AI 视频工具，偏创意短片。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">视频</span><span class="badge">免费增值</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">视频</span><span class="badge badge-price">免费增值</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/kling/" data-tool
@@ -113,13 +113,13 @@
   data-api="1" data-mcp="0"
   data-category="video">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">K</span>
+    <span class="mono-mark" aria-hidden="true">K</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">可灵 Kling</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">快手系文生视频产品，中文用户里讨论度很高。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">视频</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">视频</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/luma-dream-machine/" data-tool
@@ -127,13 +127,13 @@
   data-api="1" data-mcp="0"
   data-category="video">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">L</span>
+    <span class="mono-mark" aria-hidden="true">L</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Luma Dream Machine</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">Luma 的视频生成产品，运动与场景连贯性常被称道。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">视频</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">视频</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/heygen/" data-tool
@@ -141,13 +141,13 @@
   data-api="1" data-mcp="0"
   data-category="video">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">H</span>
+    <span class="mono-mark" aria-hidden="true">H</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">HeyGen</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">数字人讲解视频平台，适合培训与营销口播。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">视频</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">视频</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/synthesia/" data-tool
@@ -155,13 +155,13 @@
   data-api="1" data-mcp="0"
   data-category="video">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">S</span>
+    <span class="mono-mark" aria-hidden="true">S</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Synthesia</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">企业向 AI 视频，用虚拟主播做培训与内部沟通。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">视频</span><span class="badge">付费</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">视频</span><span class="badge badge-price">付费</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/capcut/" data-tool
@@ -169,13 +169,13 @@
   data-api="0" data-mcp="0"
   data-category="video">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">C</span>
+    <span class="mono-mark" aria-hidden="true">C</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">剪映 / CapCut</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">大众向剪辑工具，内置字幕、特效与部分 AI 能力。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">视频</span><span class="badge">免费增值</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">视频</span><span class="badge badge-price">免费增值</span></div>
 </a>
 
     </div>

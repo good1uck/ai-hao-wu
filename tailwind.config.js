@@ -10,6 +10,7 @@ module.exports = {
         line: "#E4E4E7",
         soft: "#F4F4F5",
         hoverb: "#A1A1AA",
+        mid: "#52525B",
         btn: "#18181B",
       },
       fontFamily: {

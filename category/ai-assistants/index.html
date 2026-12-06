@@ -64,20 +64,20 @@
 </header>
 
 <main class="grow">
-  <div class="mx-auto max-w-shell px-4 pb-16 pt-6 sm:px-6">
-    <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
+  <div class="mx-auto max-w-shell px-4 pb-16 pt-4 sm:px-6 sm:pt-5">
+    <nav class="mb-3 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
       <a class="hover:text-ink no-underline" href="/ai-hao-wu/">首页</a>
       <span>/</span>
       <span class="text-ink">AI 助手</span>
     </nav>
     <h1 class="m-0 text-lg font-semibold tracking-tight sm:text-xl">AI 助手</h1>
-    <p class="mt-1 text-sm text-mute">通用对话与日常问答助手 · <span class="font-mono tabular-nums">10</span> 个工具</p>
-    <div class="my-5"><div class="flex flex-wrap gap-1.5" role="group" aria-label="筛选">
-  <button type="button" class="chip chip-active" data-group="filter" data-filter="all">全部 <span class="font-mono text-[10px] opacity-70">10</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="free">免费/增值 <span class="font-mono text-[10px] opacity-70">10</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="paid">付费 <span class="font-mono text-[10px] opacity-70">0</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="api">有 API <span class="font-mono text-[10px] opacity-70">9</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="mcp">有 MCP <span class="font-mono text-[10px] opacity-70">1</span></button>
+    <p class="mt-1 text-[13px] leading-snug text-mute">通用对话与日常问答助手 · <span class="font-mono tabular-nums">10</span> 个工具</p>
+    <div class="mb-4 mt-3"><div class="seg-bar" role="group" aria-label="筛选">
+  <button type="button" class="seg chip-active" data-group="filter" data-filter="all">全部 <span class="chip-count">10</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="free">免费/增值 <span class="chip-count">10</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="paid">付费 <span class="chip-count">0</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="api">有 API <span class="chip-count">9</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="mcp">有 MCP <span class="chip-count">1</span></button>
 </div></div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="tool-list">
       <a class="card-link no-underline" href="/ai-hao-wu/tool/chatgpt/" data-tool
@@ -85,13 +85,13 @@
   data-api="1" data-mcp="0"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">C</span>
+    <span class="mono-mark" aria-hidden="true">C</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">ChatGPT</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">OpenAI 的通用对话助手，覆盖写作、编程、分析与多模态问答。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/claude/" data-tool
@@ -99,13 +99,13 @@
   data-api="1" data-mcp="1"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">C</span>
+    <span class="mono-mark" aria-hidden="true">C</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Claude</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">Anthropic 出品的长上下文助手，擅长写作、分析和谨慎推理。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span><span class="badge">MCP</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span><span class="badge badge-tech">MCP</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/gemini/" data-tool
@@ -113,13 +113,13 @@
   data-api="1" data-mcp="0"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">G</span>
+    <span class="mono-mark" aria-hidden="true">G</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Gemini</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">Google 的多模态助手，和搜索、Docs、Gmail 等生态打通。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/grok/" data-tool
@@ -127,13 +127,13 @@
   data-api="1" data-mcp="0"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">G</span>
+    <span class="mono-mark" aria-hidden="true">G</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Grok</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">xAI 的对话助手，强调实时信息与偏幽默的交互风格。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/kimi/" data-tool
@@ -141,13 +141,13 @@
   data-api="1" data-mcp="0"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">K</span>
+    <span class="mono-mark" aria-hidden="true">K</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Kimi</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">月之暗面推出的长文本中文助手，擅长读长文与联网问答。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/deepseek/" data-tool
@@ -155,13 +155,13 @@
   data-api="1" data-mcp="0"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">D</span>
+    <span class="mono-mark" aria-hidden="true">D</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">DeepSeek</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">深度求索的高性价比大模型，对话与代码能力都常被提到。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/tongyi-qianwen/" data-tool
@@ -169,13 +169,13 @@
   data-api="1" data-mcp="0"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">通</span>
+    <span class="mono-mark" aria-hidden="true">通</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">通义千问</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">阿里云通义系列对话产品，覆盖办公、编程与多模态。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/wenxin-yiyan/" data-tool
@@ -183,13 +183,13 @@
   data-api="1" data-mcp="0"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">文</span>
+    <span class="mono-mark" aria-hidden="true">文</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">文心一言</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">百度推出的中文对话助手，和搜索、文心大模型生态相连。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/poe/" data-tool
@@ -197,13 +197,13 @@
   data-api="1" data-mcp="0"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">P</span>
+    <span class="mono-mark" aria-hidden="true">P</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Poe</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">一个入口试用多种模型与机器人的聚合平台。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/character-ai/" data-tool
@@ -211,13 +211,13 @@
   data-api="0" data-mcp="0"
   data-category="ai-assistants">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">C</span>
+    <span class="mono-mark" aria-hidden="true">C</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Character.AI</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">角色扮演与人格化聊天平台，偏娱乐与陪伴向。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">AI 助手</span><span class="badge">免费增值</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">AI 助手</span><span class="badge badge-price">免费增值</span></div>
 </a>
 
     </div>

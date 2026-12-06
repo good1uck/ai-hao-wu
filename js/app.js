@@ -46,6 +46,24 @@
     });
   })();
 
+  /* —— category row expand (display only; does not change filters) —— */
+  (function bindCatExpand() {
+    var row = document.getElementById("categories");
+    var btn = document.getElementById("cat-expand");
+    if (!row || !btn) return;
+    btn.addEventListener("click", function () {
+      var open = row.getAttribute("data-expanded") === "true";
+      var next = !open;
+      row.setAttribute("data-expanded", next ? "true" : "false");
+      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      btn.textContent = next ? "收起" : "展开全部";
+      var extras = row.querySelectorAll(".cat-extra");
+      for (var i = 0; i < extras.length; i++) {
+        extras[i].classList.toggle("hidden", !next);
+      }
+    });
+  })();
+
   /* —— command palette —— */
   var dialog = document.getElementById("cmdk");
   var input = document.getElementById("cmd-input");
@@ -87,7 +105,7 @@
         "flex cursor-pointer items-start gap-3 rounded-md px-3 py-2.5 text-sm " +
         (i === active ? "bg-soft" : "hover:bg-soft");
       li.innerHTML =
-        '<span class="mt-0.5 inline-grid h-7 w-7 shrink-0 place-items-center rounded-md border border-line bg-page text-[11px] font-semibold">' +
+        '<span class="mono-mark mt-0.5 h-7 w-7 text-[11px]">' +
         escapeHtml((t.name || "?").charAt(0).toUpperCase()) +
         "</span>" +
         '<span class="min-w-0 flex-1">' +

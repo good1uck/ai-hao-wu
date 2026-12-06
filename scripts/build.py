@@ -202,27 +202,27 @@ def tool_card(t: dict) -> str:
         ]
     ).lower()
     badges = [
-        f'<span class="badge">{esc(cat_name)}</span>',
-        f'<span class="badge">{esc(price_zh(t.get("pricing", "")))}</span>',
+        f'<span class="badge badge-cat">{esc(cat_name)}</span>',
+        f'<span class="badge badge-price">{esc(price_zh(t.get("pricing", "")))}</span>',
     ]
     if t.get("pricing") == "Free":
-        badges.append('<span class="badge border-ink/20 bg-ink text-white">Free</span>')
+        badges.append('<span class="badge badge-price">Free</span>')
     if t.get("api"):
-        badges.append('<span class="badge">API</span>')
+        badges.append('<span class="badge badge-tech">API</span>')
     if t.get("mcp"):
-        badges.append('<span class="badge">MCP</span>')
+        badges.append('<span class="badge badge-tech">MCP</span>')
     return f"""<a class="card-link no-underline" href="{href('/tool/' + t['slug'] + '/')}" data-tool
   data-search="{esc(search)}" data-pricing="{esc(t.get('pricing',''))}"
   data-api="{1 if t.get('api') else 0}" data-mcp="{1 if t.get('mcp') else 0}"
   data-category="{esc(t['category'])}">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">{esc(initial(t['name']))}</span>
+    <span class="mono-mark" aria-hidden="true">{esc(initial(t['name']))}</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">{esc(t['name'])}</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">{esc(t['summary'])}</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5">{''.join(badges)}</div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5">{''.join(badges)}</div>
 </a>
 """
 
@@ -233,27 +233,49 @@ def filter_bar(tools: list, with_categories: bool = False) -> str:
     n_paid = sum(1 for t in tools if t.get("pricing") == "Paid")
     n_api = sum(1 for t in tools if t.get("api"))
     n_mcp = sum(1 for t in tools if t.get("mcp"))
-    filters = f"""<div class="flex flex-wrap gap-1.5" role="group" aria-label="筛选">
-  <button type="button" class="chip chip-active" data-group="filter" data-filter="all">全部 <span class="font-mono text-[10px] opacity-70">{n}</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="free">免费/增值 <span class="font-mono text-[10px] opacity-70">{n_free}</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="paid">付费 <span class="font-mono text-[10px] opacity-70">{n_paid}</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="api">有 API <span class="font-mono text-[10px] opacity-70">{n_api}</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="mcp">有 MCP <span class="font-mono text-[10px] opacity-70">{n_mcp}</span></button>
+    def seg(label: str, filt: str, count: int, active: bool = False) -> str:
+        cls = "seg chip-active" if active else "seg"
+        return (
+            f'<button type="button" class="{cls}" data-group="filter" data-filter="{filt}">'
+            f'{label} <span class="chip-count">{count}</span></button>'
+        )
+    filters = f"""<div class="seg-bar" role="group" aria-label="筛选">
+  {seg("全部", "all", n, True)}
+  {seg("免费/增值", "free", n_free)}
+  {seg("付费", "paid", n_paid)}
+  {seg("有 API", "api", n_api)}
+  {seg("有 MCP", "mcp", n_mcp)}
 </div>"""
     if not with_categories:
         return filters
     c = counts()
+    ranked = []
+    for cat in DATA["categories"]:
+        ncat = c.get(cat["slug"], 0)
+        if ncat:
+            ranked.append((ncat, cat))
+    ranked.sort(key=lambda x: (-x[0], x[1]["name"]))
+    lead_n = 9
     cats = [
         '<button type="button" class="chip chip-active" data-group="category" data-filter="all">全部分类</button>'
     ]
-    for cat in DATA["categories"]:
-        ncat = c.get(cat["slug"], 0)
-        if not ncat:
-            continue
-        cats.append(
-            f'<button type="button" class="chip" data-group="category" data-filter="{esc(cat["slug"])}">{esc(cat["name"])} <span class="font-mono text-[10px] opacity-70">{ncat}</span></button>'
+    extras = []
+    for i, (ncat, cat) in enumerate(ranked):
+        btn = (
+            f'<button type="button" class="chip" data-group="category" data-filter="{esc(cat["slug"])}">'
+            f'{esc(cat["name"])} <span class="chip-count">{ncat}</span></button>'
         )
-    return f"""<div id="categories" class="flex flex-wrap gap-1.5" role="group" aria-label="分类">{''.join(cats)}</div>
+        if i < lead_n:
+            cats.append(btn)
+        else:
+            extras.append(btn.replace('class="chip"', 'class="chip cat-extra hidden"', 1))
+    more = ""
+    if extras:
+        more = (
+            '<button type="button" id="cat-expand" class="chip shrink-0" aria-expanded="false">'
+            "展开全部</button>"
+        )
+    return f"""<div id="categories" class="cat-row" data-expanded="false" role="group" aria-label="分类">{''.join(cats)}{more}{''.join(extras)}</div>
 {filters}"""
 
 
@@ -265,14 +287,12 @@ def build_home() -> None:
         + header()
         + f"""
 <main class="grow">
-  <div class="mx-auto max-w-shell px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
-    <div class="mb-5 flex flex-wrap items-end justify-between gap-2">
-      <div>
-        <h1 class="m-0 text-lg font-semibold tracking-tight text-ink sm:text-xl">{esc(SITE['name'])}</h1>
-        <p class="mt-1 text-sm text-mute">手选 <span class="font-mono tabular-nums">{n}</span> 款 · 新到旧 · 收费 / API / MCP</p>
-      </div>
+  <div class="mx-auto max-w-shell px-4 pb-16 pt-4 sm:px-6 sm:pt-5">
+    <div class="mb-3">
+      <h1 class="m-0 text-lg font-semibold tracking-tight text-ink sm:text-xl">{esc(SITE['name'])}</h1>
+      <p class="mt-1 text-[13px] leading-snug text-mute"><span class="font-mono tabular-nums">{n}</span> 款工具，按收录新到旧，标注收费、API 与 MCP</p>
     </div>
-    <div class="mb-6 space-y-2.5">
+    <div class="mb-4 flex flex-col gap-3">
       {filter_bar(TOOLS_SORTED, with_categories=True)}
     </div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="tool-list">
@@ -327,15 +347,15 @@ def build_categories() -> None:
             + header()
             + f"""
 <main class="grow">
-  <div class="mx-auto max-w-shell px-4 pb-16 pt-6 sm:px-6">
-    <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
+  <div class="mx-auto max-w-shell px-4 pb-16 pt-4 sm:px-6 sm:pt-5">
+    <nav class="mb-3 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
       <a class="hover:text-ink no-underline" href="{href('/')}">首页</a>
       <span>/</span>
       <span class="text-ink">{esc(cat['name'])}</span>
     </nav>
     <h1 class="m-0 text-lg font-semibold tracking-tight sm:text-xl">{esc(cat['name'])}</h1>
-    <p class="mt-1 text-sm text-mute">{esc(cat['desc'])} · <span class="font-mono tabular-nums">{len(tools)}</span> 个工具</p>
-    <div class="my-5">{filter_bar(tools, with_categories=False)}</div>
+    <p class="mt-1 text-[13px] leading-snug text-mute">{esc(cat['desc'])} · <span class="font-mono tabular-nums">{len(tools)}</span> 个工具</p>
+    <div class="mb-4 mt-3">{filter_bar(tools, with_categories=False)}</div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="tool-list">
       {cards}
     </div>
@@ -364,8 +384,8 @@ def build_tools() -> None:
             + header()
             + f"""
 <main class="grow">
-  <div class="mx-auto max-w-shell px-4 pb-16 pt-6 sm:px-6">
-    <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
+  <div class="mx-auto max-w-shell px-4 pb-16 pt-4 sm:px-6 sm:pt-5">
+    <nav class="mb-3 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
       <a class="hover:text-ink no-underline" href="{href('/')}">首页</a>
       <span>/</span>
       <a class="hover:text-ink no-underline" href="{href('/category/' + cat['slug'] + '/')}">{esc(cat['name'])}</a>

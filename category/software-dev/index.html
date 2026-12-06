@@ -64,20 +64,20 @@
 </header>
 
 <main class="grow">
-  <div class="mx-auto max-w-shell px-4 pb-16 pt-6 sm:px-6">
-    <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
+  <div class="mx-auto max-w-shell px-4 pb-16 pt-4 sm:px-6 sm:pt-5">
+    <nav class="mb-3 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
       <a class="hover:text-ink no-underline" href="/ai-hao-wu/">首页</a>
       <span>/</span>
       <span class="text-ink">软件开发</span>
     </nav>
     <h1 class="m-0 text-lg font-semibold tracking-tight sm:text-xl">软件开发</h1>
-    <p class="mt-1 text-sm text-mute">写代码、审代码、搭应用 · <span class="font-mono tabular-nums">10</span> 个工具</p>
-    <div class="my-5"><div class="flex flex-wrap gap-1.5" role="group" aria-label="筛选">
-  <button type="button" class="chip chip-active" data-group="filter" data-filter="all">全部 <span class="font-mono text-[10px] opacity-70">10</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="free">免费/增值 <span class="font-mono text-[10px] opacity-70">8</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="paid">付费 <span class="font-mono text-[10px] opacity-70">2</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="api">有 API <span class="font-mono text-[10px] opacity-70">4</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="mcp">有 MCP <span class="font-mono text-[10px] opacity-70">2</span></button>
+    <p class="mt-1 text-[13px] leading-snug text-mute">写代码、审代码、搭应用 · <span class="font-mono tabular-nums">10</span> 个工具</p>
+    <div class="mb-4 mt-3"><div class="seg-bar" role="group" aria-label="筛选">
+  <button type="button" class="seg chip-active" data-group="filter" data-filter="all">全部 <span class="chip-count">10</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="free">免费/增值 <span class="chip-count">8</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="paid">付费 <span class="chip-count">2</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="api">有 API <span class="chip-count">4</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="mcp">有 MCP <span class="chip-count">2</span></button>
 </div></div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="tool-list">
       <a class="card-link no-underline" href="/ai-hao-wu/tool/cursor/" data-tool
@@ -85,13 +85,13 @@
   data-api="0" data-mcp="1"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">C</span>
+    <span class="mono-mark" aria-hidden="true">C</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Cursor</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">面向 AI 结对编程的代码编辑器，改代码、读仓库都很顺手。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">MCP</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">MCP</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/github-copilot/" data-tool
@@ -99,13 +99,13 @@
   data-api="0" data-mcp="0"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">G</span>
+    <span class="mono-mark" aria-hidden="true">G</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">GitHub Copilot</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">GitHub 的 AI 编程助手，补全、聊天与 PR 辅助一体。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">付费</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">付费</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/windsurf/" data-tool
@@ -113,13 +113,13 @@
   data-api="0" data-mcp="1"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">W</span>
+    <span class="mono-mark" aria-hidden="true">W</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Windsurf</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">Codeium 团队的 AI IDE，强调代理式改代码与级联编辑。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">MCP</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">MCP</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/v0/" data-tool
@@ -127,13 +127,13 @@
   data-api="1" data-mcp="0"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">V</span>
+    <span class="mono-mark" aria-hidden="true">V</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">v0</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">Vercel 的 UI 生成工具，用自然语言快速出前端界面。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/replit-agent/" data-tool
@@ -141,13 +141,13 @@
   data-api="1" data-mcp="0"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">R</span>
+    <span class="mono-mark" aria-hidden="true">R</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Replit Agent</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">浏览器里写跑部署的一站式环境，带 AI 搭项目能力。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/huggingface/" data-tool
@@ -155,13 +155,13 @@
   data-api="1" data-mcp="0"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">H</span>
+    <span class="mono-mark" aria-hidden="true">H</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Hugging Face</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">模型、数据集与 Spaces 的开源 AI 社区与托管平台。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/replicate/" data-tool
@@ -169,13 +169,13 @@
   data-api="1" data-mcp="0"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">R</span>
+    <span class="mono-mark" aria-hidden="true">R</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Replicate</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">按次计费运行开源模型的云 API，省去自己管 GPU。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">付费</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">付费</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/phind/" data-tool
@@ -183,13 +183,13 @@
   data-api="0" data-mcp="0"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">P</span>
+    <span class="mono-mark" aria-hidden="true">P</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Phind</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">偏开发者搜索与答疑的 AI 引擎，贴代码场景。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">免费增值</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">免费增值</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/tabnine/" data-tool
@@ -197,13 +197,13 @@
   data-api="0" data-mcp="0"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">T</span>
+    <span class="mono-mark" aria-hidden="true">T</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Tabnine</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">可私有化部署取向的代码补全助手，强调代码不出域。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">免费增值</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">免费增值</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/amazon-q-developer/" data-tool
@@ -211,13 +211,13 @@
   data-api="0" data-mcp="0"
   data-category="software-dev">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">A</span>
+    <span class="mono-mark" aria-hidden="true">A</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Amazon Q Developer</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">AWS 的开发者助手，补全之外也能帮搞云资源。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">软件开发</span><span class="badge">免费增值</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">软件开发</span><span class="badge badge-price">免费增值</span></div>
 </a>
 
     </div>

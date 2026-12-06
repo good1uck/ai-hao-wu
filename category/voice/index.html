@@ -64,20 +64,20 @@
 </header>
 
 <main class="grow">
-  <div class="mx-auto max-w-shell px-4 pb-16 pt-6 sm:px-6">
-    <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
+  <div class="mx-auto max-w-shell px-4 pb-16 pt-4 sm:px-6 sm:pt-5">
+    <nav class="mb-3 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
       <a class="hover:text-ink no-underline" href="/ai-hao-wu/">首页</a>
       <span>/</span>
       <span class="text-ink">语音</span>
     </nav>
     <h1 class="m-0 text-lg font-semibold tracking-tight sm:text-xl">语音</h1>
-    <p class="mt-1 text-sm text-mute">语音合成、克隆与识别 · <span class="font-mono tabular-nums">4</span> 个工具</p>
-    <div class="my-5"><div class="flex flex-wrap gap-1.5" role="group" aria-label="筛选">
-  <button type="button" class="chip chip-active" data-group="filter" data-filter="all">全部 <span class="font-mono text-[10px] opacity-70">4</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="free">免费/增值 <span class="font-mono text-[10px] opacity-70">4</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="paid">付费 <span class="font-mono text-[10px] opacity-70">0</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="api">有 API <span class="font-mono text-[10px] opacity-70">4</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="mcp">有 MCP <span class="font-mono text-[10px] opacity-70">0</span></button>
+    <p class="mt-1 text-[13px] leading-snug text-mute">语音合成、克隆与识别 · <span class="font-mono tabular-nums">4</span> 个工具</p>
+    <div class="mb-4 mt-3"><div class="seg-bar" role="group" aria-label="筛选">
+  <button type="button" class="seg chip-active" data-group="filter" data-filter="all">全部 <span class="chip-count">4</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="free">免费/增值 <span class="chip-count">4</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="paid">付费 <span class="chip-count">0</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="api">有 API <span class="chip-count">4</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="mcp">有 MCP <span class="chip-count">0</span></button>
 </div></div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="tool-list">
       <a class="card-link no-underline" href="/ai-hao-wu/tool/elevenlabs/" data-tool
@@ -85,13 +85,13 @@
   data-api="1" data-mcp="0"
   data-category="voice">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">E</span>
+    <span class="mono-mark" aria-hidden="true">E</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">ElevenLabs</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">高自然度语音合成与克隆，播客和产品配音常用。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">语音</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">语音</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/openai-whisper/" data-tool
@@ -99,13 +99,13 @@
   data-api="1" data-mcp="0"
   data-category="voice">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">O</span>
+    <span class="mono-mark" aria-hidden="true">O</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">OpenAI Whisper</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">开源语音识别模型，本地转写与 API 转写都行。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">语音</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">语音</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/deepgram/" data-tool
@@ -113,13 +113,13 @@
   data-api="1" data-mcp="0"
   data-category="voice">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">D</span>
+    <span class="mono-mark" aria-hidden="true">D</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Deepgram</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">面向开发者的语音转写与语音代理 API。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">语音</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">语音</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/murf/" data-tool
@@ -127,13 +127,13 @@
   data-api="1" data-mcp="0"
   data-category="voice">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">M</span>
+    <span class="mono-mark" aria-hidden="true">M</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Murf</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">工作室式 AI 配音，面向视频、课程与广告旁白。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">语音</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">语音</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
     </div>

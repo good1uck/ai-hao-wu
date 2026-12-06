@@ -64,20 +64,20 @@
 </header>
 
 <main class="grow">
-  <div class="mx-auto max-w-shell px-4 pb-16 pt-6 sm:px-6">
-    <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
+  <div class="mx-auto max-w-shell px-4 pb-16 pt-4 sm:px-6 sm:pt-5">
+    <nav class="mb-3 flex flex-wrap items-center gap-1.5 text-sm text-mute" aria-label="面包屑">
       <a class="hover:text-ink no-underline" href="/ai-hao-wu/">首页</a>
       <span>/</span>
       <span class="text-ink">图像</span>
     </nav>
     <h1 class="m-0 text-lg font-semibold tracking-tight sm:text-xl">图像</h1>
-    <p class="mt-1 text-sm text-mute">文生图、修图与视觉生成 · <span class="font-mono tabular-nums">7</span> 个工具</p>
-    <div class="my-5"><div class="flex flex-wrap gap-1.5" role="group" aria-label="筛选">
-  <button type="button" class="chip chip-active" data-group="filter" data-filter="all">全部 <span class="font-mono text-[10px] opacity-70">7</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="free">免费/增值 <span class="font-mono text-[10px] opacity-70">6</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="paid">付费 <span class="font-mono text-[10px] opacity-70">1</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="api">有 API <span class="font-mono text-[10px] opacity-70">6</span></button>
-  <button type="button" class="chip" data-group="filter" data-filter="mcp">有 MCP <span class="font-mono text-[10px] opacity-70">0</span></button>
+    <p class="mt-1 text-[13px] leading-snug text-mute">文生图、修图与视觉生成 · <span class="font-mono tabular-nums">7</span> 个工具</p>
+    <div class="mb-4 mt-3"><div class="seg-bar" role="group" aria-label="筛选">
+  <button type="button" class="seg chip-active" data-group="filter" data-filter="all">全部 <span class="chip-count">7</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="free">免费/增值 <span class="chip-count">6</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="paid">付费 <span class="chip-count">1</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="api">有 API <span class="chip-count">6</span></button>
+  <button type="button" class="seg" data-group="filter" data-filter="mcp">有 MCP <span class="chip-count">0</span></button>
 </div></div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="tool-list">
       <a class="card-link no-underline" href="/ai-hao-wu/tool/midjourney/" data-tool
@@ -85,13 +85,13 @@
   data-api="0" data-mcp="0"
   data-category="image">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">M</span>
+    <span class="mono-mark" aria-hidden="true">M</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Midjourney</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">高质量文生图工具，艺术风格与构图表现突出。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">图像</span><span class="badge">付费</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">图像</span><span class="badge badge-price">付费</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/dall-e/" data-tool
@@ -99,13 +99,13 @@
   data-api="1" data-mcp="0"
   data-category="image">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">D</span>
+    <span class="mono-mark" aria-hidden="true">D</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">DALL·E / ChatGPT 图像</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">OpenAI 图像生成能力，可在 ChatGPT 里直接出图。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">图像</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/stability-ai/" data-tool
@@ -113,13 +113,13 @@
   data-api="1" data-mcp="0"
   data-category="image">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">S</span>
+    <span class="mono-mark" aria-hidden="true">S</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Stability AI</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">Stable Diffusion 系列背后的公司，提供 API 与开源权重。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">图像</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/leonardo-ai/" data-tool
@@ -127,13 +127,13 @@
   data-api="1" data-mcp="0"
   data-category="image">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">L</span>
+    <span class="mono-mark" aria-hidden="true">L</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Leonardo.AI</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">面向游戏与资产生成的 AI 图像平台，模型与工作流较多。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">图像</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/ideogram/" data-tool
@@ -141,13 +141,13 @@
   data-api="1" data-mcp="0"
   data-category="image">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">I</span>
+    <span class="mono-mark" aria-hidden="true">I</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Ideogram</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">擅长把文字排进画面的文生图工具，做海报很方便。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">图像</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/adobe-firefly/" data-tool
@@ -155,13 +155,13 @@
   data-api="1" data-mcp="0"
   data-category="image">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">A</span>
+    <span class="mono-mark" aria-hidden="true">A</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">Adobe Firefly</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">Adobe 生成式模型，嵌在 Photoshop 等创意云应用里。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">图像</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
 <a class="card-link no-underline" href="/ai-hao-wu/tool/remove-bg/" data-tool
@@ -169,13 +169,13 @@
   data-api="1" data-mcp="0"
   data-category="image">
   <div class="flex items-start gap-3">
-    <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line bg-page text-xs font-semibold tracking-tight text-ink" aria-hidden="true">R</span>
+    <span class="mono-mark" aria-hidden="true">R</span>
     <div class="min-w-0 flex-1">
       <h3 class="m-0 truncate text-sm font-semibold tracking-tight text-ink">remove.bg</h3>
       <p class="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mute">一键抠图去背景，电商主图与证件照常用。</p>
     </div>
   </div>
-  <div class="mt-auto flex flex-wrap gap-1.5"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></div>
+  <div class="mt-auto flex flex-wrap items-center gap-1.5"><span class="badge badge-cat">图像</span><span class="badge badge-price">免费增值</span><span class="badge badge-tech">API</span></div>
 </a>
 
     </div>
