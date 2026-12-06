@@ -5,1096 +5,983 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 好物 · 精选 AI 工具目录 · 中文速览</title>
 <meta name="description" content="一份面向中文用户的 AI 工具手选目录：说清它是做什么的、大概怎么收费、有没有 API。独立非官方整理，与各工具厂商及任何同名目录均无关联。">
-<meta name="theme-color" content="#f4f4f2">
+<meta name="theme-color" content="#fafafa">
 <link rel="canonical" href="https://good1uck.github.io/ai-hao-wu/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ai-hao-wu/css/style.css">
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div>
 <header class="site-header">
-  <div class="container bar">
+  <div class="wrap bar">
     <a class="brand" href="/ai-hao-wu/" aria-label="AI 好物 首页">
       <span class="brand-mark" aria-hidden="true">ai</span>
       <span class="brand-name">AI 好物</span>
     </a>
-    <div class="header-search">
-      <span class="ico" aria-hidden="true">⌕</span>
-      <input data-search-input id="q-header" type="search" placeholder="搜索 AI 工具…" autocomplete="off" spellcheck="false" aria-label="搜索 AI 工具">
-    </div>
     <nav class="nav" aria-label="主导航">
       <a href="/ai-hao-wu/#categories">分类</a>
       <a href="/ai-hao-wu/about/">关于</a>
-      <a class="btn-ink" href="/ai-hao-wu/">全部工具</a>
     </nav>
   </div>
 </header>
 
 <main class="grow">
-  <section class="hero container">
-    <h1>值得先看一眼的 AI 工具</h1>
-    <p class="sub">手选目录共 <strong>79</strong> 款，按收录时间<strong>新到旧</strong>排列；卡片上标注收费形态、API 与 MCP。</p>
-    <div class="mobile-search">
-      <label class="sr-only" for="q-mobile">搜索</label>
-      <input data-search-input id="q-mobile" type="search" placeholder="搜索 AI 工具…" autocomplete="off">
+  <section class="hero wrap">
+    <h1>AI 好物</h1>
+    <p class="sub">手选 79 款 AI 工具 · 新到旧 · 标注收费 / API / MCP</p>
+    <div class="search">
+      <label class="sr-only" for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">搜索</label>
+      <input data-search-input id="q" type="search" placeholder="搜索工具名称或用途…" autocomplete="off" spellcheck="false">
     </div>
+    <div class="chips" id="categories" role="group" aria-label="分类"><button type="button" class="chip active" data-group="category" data-filter="all">全部分类</button><button type="button" class="chip" data-group="category" data-filter="ai-assistants">AI 助手 <span class="n">10</span></button><button type="button" class="chip" data-group="category" data-filter="software-dev">软件开发 <span class="n">10</span></button><button type="button" class="chip" data-group="category" data-filter="image">图像 <span class="n">7</span></button><button type="button" class="chip" data-group="category" data-filter="video">视频 <span class="n">7</span></button><button type="button" class="chip" data-group="category" data-filter="voice">语音 <span class="n">4</span></button><button type="button" class="chip" data-group="category" data-filter="content">内容创作 <span class="n">2</span></button><button type="button" class="chip" data-group="category" data-filter="productivity">生产力 <span class="n">4</span></button><button type="button" class="chip" data-group="category" data-filter="research">研究 <span class="n">5</span></button><button type="button" class="chip" data-group="category" data-filter="design">设计 <span class="n">3</span></button><button type="button" class="chip" data-group="category" data-filter="marketing">营销 <span class="n">2</span></button><button type="button" class="chip" data-group="category" data-filter="meetings">会议转写 <span class="n">4</span></button><button type="button" class="chip" data-group="category" data-filter="music">音乐 <span class="n">3</span></button><button type="button" class="chip" data-group="category" data-filter="presentations">演示文稿 <span class="n">3</span></button><button type="button" class="chip" data-group="category" data-filter="translation">翻译 <span class="n">2</span></button><button type="button" class="chip" data-group="category" data-filter="automation">自动化 <span class="n">3</span></button><button type="button" class="chip" data-group="category" data-filter="data">数据 <span class="n">2</span></button><button type="button" class="chip" data-group="category" data-filter="education">教育 <span class="n">2</span></button><button type="button" class="chip" data-group="category" data-filter="customer-support">客户支持 <span class="n">2</span></button><button type="button" class="chip" data-group="category" data-filter="sales">销售 <span class="n">2</span></button><button type="button" class="chip" data-group="category" data-filter="security">安全 <span class="n">2</span></button></div><div class="chips" role="group" aria-label="筛选"><button type="button" class="chip active" data-group="filter" data-filter="all">全部 <span class="n">79</span></button><button type="button" class="chip" data-group="filter" data-filter="free">免费/增值 <span class="n">65</span></button><button type="button" class="chip" data-group="filter" data-filter="paid">付费 <span class="n">14</span></button><button type="button" class="chip" data-group="filter" data-filter="api">有 API <span class="n">50</span></button><button type="button" class="chip" data-group="filter" data-filter="mcp">有 MCP <span class="n">6</span></button></div>
   </section>
-
-  <section class="browse container" id="categories" aria-label="分类浏览">
-  <div class="browse-panel">
-    <h2>热门分类</h2>
-    <ul><li><a href="/ai-hao-wu/category/software-dev/"><span>软件开发</span><span class="count">10</span></a></li><li><a href="/ai-hao-wu/category/ai-assistants/"><span>AI 助手</span><span class="count">10</span></a></li><li><a href="/ai-hao-wu/category/content/"><span>内容创作</span><span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/productivity/"><span>生产力</span><span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/image/"><span>图像</span><span class="count">7</span></a></li><li><a href="/ai-hao-wu/category/video/"><span>视频</span><span class="count">7</span></a></li><li><a href="/ai-hao-wu/category/design/"><span>设计</span><span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/research/"><span>研究</span><span class="count">5</span></a></li><li><a href="/ai-hao-wu/category/marketing/"><span>营销</span><span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/automation/"><span>自动化</span><span class="count">3</span></a></li></ul>
-    <a class="all" href="#directory">查看下方全部工具</a>
-  </div>
-  <div class="browse-panel">
-    <h2>全部分类</h2>
-    <ul><li><a href="/ai-hao-wu/category/ai-assistants/"><span>AI 助手</span><span class="count">10</span></a></li><li><a href="/ai-hao-wu/category/software-dev/"><span>软件开发</span><span class="count">10</span></a></li><li><a href="/ai-hao-wu/category/image/"><span>图像</span><span class="count">7</span></a></li><li><a href="/ai-hao-wu/category/video/"><span>视频</span><span class="count">7</span></a></li><li><a href="/ai-hao-wu/category/voice/"><span>语音</span><span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/content/"><span>内容创作</span><span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/productivity/"><span>生产力</span><span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/research/"><span>研究</span><span class="count">5</span></a></li><li><a href="/ai-hao-wu/category/design/"><span>设计</span><span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/marketing/"><span>营销</span><span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/meetings/"><span>会议转写</span><span class="count">4</span></a></li><li><a href="/ai-hao-wu/category/music/"><span>音乐</span><span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/presentations/"><span>演示文稿</span><span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/translation/"><span>翻译</span><span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/automation/"><span>自动化</span><span class="count">3</span></a></li><li><a href="/ai-hao-wu/category/data/"><span>数据</span><span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/education/"><span>教育</span><span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/customer-support/"><span>客户支持</span><span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/sales/"><span>销售</span><span class="count">2</span></a></li><li><a href="/ai-hao-wu/category/security/"><span>安全</span><span class="count">2</span></a></li></ul>
-  </div>
-</section>
-
-
-  <section class="container" id="directory" style="padding:1.5rem 0 3rem" aria-labelledby="dir-label">
-    <div class="section-label">
-      <h2 id="dir-label">最新收录</h2>
-      <span style="font-size:.85rem;color:var(--muted)">79 tools</span>
-    </div>
-    <div class="filters" role="group" aria-label="筛选">
-  <button type="button" class="chip active" data-filter="all">全部 <span class="n">79</span></button>
-  <button type="button" class="chip" data-filter="free">免费/增值 <span class="n">65</span></button>
-  <button type="button" class="chip" data-filter="freemium">Freemium <span class="n">65</span></button>
-  <button type="button" class="chip" data-filter="paid">付费 <span class="n">14</span></button>
-  <button type="button" class="chip" data-filter="api">有 API <span class="n">50</span></button>
-  <button type="button" class="chip" data-filter="mcp">有 MCP <span class="n">6</span></button>
-</div>
-
-    <div class="tool-grid" id="tool-grid">
-      <a class="card" href="/ai-hao-wu/tool/chatgpt/" data-tool
+  <section class="section wrap" aria-labelledby="list-label">
+    <p class="section-label" id="list-label">工具列表</p>
+    <div class="list" id="tool-list">
+      <a class="item" href="/ai-hao-wu/tool/chatgpt/" data-tool
   data-search="chatgpt openai 的通用对话助手，覆盖写作、编程、分析与多模态问答。 ai 助手 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>C</span></div>
-  <h3>ChatGPT</h3>
-  <p class="blurb">OpenAI 的通用对话助手，覆盖写作、编程、分析与多模态问答。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">C</span>
+  <span class="item-body">
+    <h3>ChatGPT</h3>
+    <p class="blurb">OpenAI 的通用对话助手，覆盖写作、编程、分析与多模态问答。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/claude/" data-tool
+<a class="item" href="/ai-hao-wu/tool/claude/" data-tool
   data-search="claude anthropic 出品的长上下文助手，擅长写作、分析和谨慎推理。 ai 助手 freemium api mcp" data-pricing="Freemium"
-  data-api="1" data-mcp="1">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>C</span></div>
-  <h3>Claude</h3>
-  <p class="blurb">Anthropic 出品的长上下文助手，擅长写作、分析和谨慎推理。</p>
-  <p class="meta-line">Freemium / API / MCP</p>
+  data-api="1" data-mcp="1"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">C</span>
+  <span class="item-body">
+    <h3>Claude</h3>
+    <p class="blurb">Anthropic 出品的长上下文助手，擅长写作、分析和谨慎推理。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span><span class="badge">MCP</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/cursor/" data-tool
+<a class="item" href="/ai-hao-wu/tool/cursor/" data-tool
   data-search="cursor 面向 ai 结对编程的代码编辑器，改代码、读仓库都很顺手。 软件开发 freemium  mcp" data-pricing="Freemium"
-  data-api="0" data-mcp="1">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>C</span></div>
-  <h3>Cursor</h3>
-  <p class="blurb">面向 AI 结对编程的代码编辑器，改代码、读仓库都很顺手。</p>
-  <p class="meta-line">Freemium / MCP</p>
+  data-api="0" data-mcp="1"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">C</span>
+  <span class="item-body">
+    <h3>Cursor</h3>
+    <p class="blurb">面向 AI 结对编程的代码编辑器，改代码、读仓库都很顺手。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">MCP</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/midjourney/" data-tool
+<a class="item" href="/ai-hao-wu/tool/midjourney/" data-tool
   data-search="midjourney 高质量文生图工具，艺术风格与构图表现突出。 图像 paid  " data-pricing="Paid"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">图像</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>M</span></div>
-  <h3>Midjourney</h3>
-  <p class="blurb">高质量文生图工具，艺术风格与构图表现突出。</p>
-  <p class="meta-line">Paid</p>
+  data-api="0" data-mcp="0"
+  data-category="image">
+  <span class="item-mark" aria-hidden="true">M</span>
+  <span class="item-body">
+    <h3>Midjourney</h3>
+    <p class="blurb">高质量文生图工具，艺术风格与构图表现突出。</p>
+    <span class="item-meta"><span class="badge">图像</span><span class="badge">付费</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/runway/" data-tool
+<a class="item" href="/ai-hao-wu/tool/runway/" data-tool
   data-search="runway 文生视频与视频编辑平台，创作者与广告团队常用。 视频 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">视频</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>R</span></div>
-  <h3>Runway</h3>
-  <p class="blurb">文生视频与视频编辑平台，创作者与广告团队常用。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="video">
+  <span class="item-mark" aria-hidden="true">R</span>
+  <span class="item-body">
+    <h3>Runway</h3>
+    <p class="blurb">文生视频与视频编辑平台，创作者与广告团队常用。</p>
+    <span class="item-meta"><span class="badge">视频</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/elevenlabs/" data-tool
+<a class="item" href="/ai-hao-wu/tool/elevenlabs/" data-tool
   data-search="elevenlabs 高自然度语音合成与克隆，播客和产品配音常用。 语音 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">语音</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>E</span></div>
-  <h3>ElevenLabs</h3>
-  <p class="blurb">高自然度语音合成与克隆，播客和产品配音常用。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="voice">
+  <span class="item-mark" aria-hidden="true">E</span>
+  <span class="item-body">
+    <h3>ElevenLabs</h3>
+    <p class="blurb">高自然度语音合成与克隆，播客和产品配音常用。</p>
+    <span class="item-meta"><span class="badge">语音</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/notion-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/notion-ai/" data-tool
   data-search="notion ai 嵌在 notion 工作区里的写作、摘要与问答助手。 生产力 paid api " data-pricing="Paid"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">生产力</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>N</span></div>
-  <h3>Notion AI</h3>
-  <p class="blurb">嵌在 Notion 工作区里的写作、摘要与问答助手。</p>
-  <p class="meta-line">Paid / API</p>
+  data-api="1" data-mcp="0"
+  data-category="productivity">
+  <span class="item-mark" aria-hidden="true">N</span>
+  <span class="item-body">
+    <h3>Notion AI</h3>
+    <p class="blurb">嵌在 Notion 工作区里的写作、摘要与问答助手。</p>
+    <span class="item-meta"><span class="badge">生产力</span><span class="badge">付费</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/perplexity/" data-tool
+<a class="item" href="/ai-hao-wu/tool/perplexity/" data-tool
   data-search="perplexity 带引用的 ai 搜索引擎，适合快速调研与核对来源。 研究 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">研究</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>P</span></div>
-  <h3>Perplexity</h3>
-  <p class="blurb">带引用的 AI 搜索引擎，适合快速调研与核对来源。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="research">
+  <span class="item-mark" aria-hidden="true">P</span>
+  <span class="item-body">
+    <h3>Perplexity</h3>
+    <p class="blurb">带引用的 AI 搜索引擎，适合快速调研与核对来源。</p>
+    <span class="item-meta"><span class="badge">研究</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/gamma/" data-tool
+<a class="item" href="/ai-hao-wu/tool/gamma/" data-tool
   data-search="gamma 用提示词快速生成漂亮幻灯片与文档页。 演示文稿 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">演示文稿</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>G</span></div>
-  <h3>Gamma</h3>
-  <p class="blurb">用提示词快速生成漂亮幻灯片与文档页。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="presentations">
+  <span class="item-mark" aria-hidden="true">G</span>
+  <span class="item-body">
+    <h3>Gamma</h3>
+    <p class="blurb">用提示词快速生成漂亮幻灯片与文档页。</p>
+    <span class="item-meta"><span class="badge">演示文稿</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/suno/" data-tool
+<a class="item" href="/ai-hao-wu/tool/suno/" data-tool
   data-search="suno 文生歌曲，一段提示词就能出带人声的完整曲。 音乐 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">音乐</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>S</span></div>
-  <h3>Suno</h3>
-  <p class="blurb">文生歌曲，一段提示词就能出带人声的完整曲。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="music">
+  <span class="item-mark" aria-hidden="true">S</span>
+  <span class="item-body">
+    <h3>Suno</h3>
+    <p class="blurb">文生歌曲，一段提示词就能出带人声的完整曲。</p>
+    <span class="item-meta"><span class="badge">音乐</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/gemini/" data-tool
+<a class="item" href="/ai-hao-wu/tool/gemini/" data-tool
   data-search="gemini google 的多模态助手，和搜索、docs、gmail 等生态打通。 ai 助手 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>G</span></div>
-  <h3>Gemini</h3>
-  <p class="blurb">Google 的多模态助手，和搜索、Docs、Gmail 等生态打通。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">G</span>
+  <span class="item-body">
+    <h3>Gemini</h3>
+    <p class="blurb">Google 的多模态助手，和搜索、Docs、Gmail 等生态打通。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/grok/" data-tool
+<a class="item" href="/ai-hao-wu/tool/grok/" data-tool
   data-search="grok xai 的对话助手，强调实时信息与偏幽默的交互风格。 ai 助手 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>G</span></div>
-  <h3>Grok</h3>
-  <p class="blurb">xAI 的对话助手，强调实时信息与偏幽默的交互风格。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">G</span>
+  <span class="item-body">
+    <h3>Grok</h3>
+    <p class="blurb">xAI 的对话助手，强调实时信息与偏幽默的交互风格。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/github-copilot/" data-tool
+<a class="item" href="/ai-hao-wu/tool/github-copilot/" data-tool
   data-search="github copilot github 的 ai 编程助手，补全、聊天与 pr 辅助一体。 软件开发 paid  " data-pricing="Paid"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>G</span></div>
-  <h3>GitHub Copilot</h3>
-  <p class="blurb">GitHub 的 AI 编程助手，补全、聊天与 PR 辅助一体。</p>
-  <p class="meta-line">Paid</p>
+  data-api="0" data-mcp="0"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">G</span>
+  <span class="item-body">
+    <h3>GitHub Copilot</h3>
+    <p class="blurb">GitHub 的 AI 编程助手，补全、聊天与 PR 辅助一体。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">付费</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/dall-e/" data-tool
+<a class="item" href="/ai-hao-wu/tool/dall-e/" data-tool
   data-search="dall·e / chatgpt 图像 openai 图像生成能力，可在 chatgpt 里直接出图。 图像 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">图像</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>D</span></div>
-  <h3>DALL·E / ChatGPT 图像</h3>
-  <p class="blurb">OpenAI 图像生成能力，可在 ChatGPT 里直接出图。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="image">
+  <span class="item-mark" aria-hidden="true">D</span>
+  <span class="item-body">
+    <h3>DALL·E / ChatGPT 图像</h3>
+    <p class="blurb">OpenAI 图像生成能力，可在 ChatGPT 里直接出图。</p>
+    <span class="item-meta"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/pika/" data-tool
+<a class="item" href="/ai-hao-wu/tool/pika/" data-tool
   data-search="pika 轻松出短视频的 ai 视频工具，偏创意短片。 视频 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">视频</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>P</span></div>
-  <h3>Pika</h3>
-  <p class="blurb">轻松出短视频的 AI 视频工具，偏创意短片。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="video">
+  <span class="item-mark" aria-hidden="true">P</span>
+  <span class="item-body">
+    <h3>Pika</h3>
+    <p class="blurb">轻松出短视频的 AI 视频工具，偏创意短片。</p>
+    <span class="item-meta"><span class="badge">视频</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/raycast/" data-tool
+<a class="item" href="/ai-hao-wu/tool/raycast/" data-tool
   data-search="raycast 可扩展启动器，把搜索、窗口、片段与 ai 聊天收拢到一处。 生产力 freemium api mcp" data-pricing="Freemium"
-  data-api="1" data-mcp="1">
-  <div class="card-top">
-    <span class="truncate">生产力</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>R</span></div>
-  <h3>Raycast</h3>
-  <p class="blurb">可扩展启动器，把搜索、窗口、片段与 AI 聊天收拢到一处。</p>
-  <p class="meta-line">Freemium / API / MCP</p>
+  data-api="1" data-mcp="1"
+  data-category="productivity">
+  <span class="item-mark" aria-hidden="true">R</span>
+  <span class="item-body">
+    <h3>Raycast</h3>
+    <p class="blurb">可扩展启动器，把搜索、窗口、片段与 AI 聊天收拢到一处。</p>
+    <span class="item-meta"><span class="badge">生产力</span><span class="badge">免费增值</span><span class="badge">API</span><span class="badge">MCP</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/notebooklm/" data-tool
+<a class="item" href="/ai-hao-wu/tool/notebooklm/" data-tool
   data-search="notebooklm google 的笔记本式研究工具，基于你上传的资料问答。 研究 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">研究</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>N</span></div>
-  <h3>NotebookLM</h3>
-  <p class="blurb">Google 的笔记本式研究工具，基于你上传的资料问答。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="research">
+  <span class="item-mark" aria-hidden="true">N</span>
+  <span class="item-body">
+    <h3>NotebookLM</h3>
+    <p class="blurb">Google 的笔记本式研究工具，基于你上传的资料问答。</p>
+    <span class="item-meta"><span class="badge">研究</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/canva/" data-tool
+<a class="item" href="/ai-hao-wu/tool/canva/" data-tool
   data-search="canva magic studio 大众设计平台上的 ai 套件：文生图、改背景、写文案等。 设计 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">设计</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>C</span></div>
-  <h3>Canva Magic Studio</h3>
-  <p class="blurb">大众设计平台上的 AI 套件：文生图、改背景、写文案等。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="design">
+  <span class="item-mark" aria-hidden="true">C</span>
+  <span class="item-body">
+    <h3>Canva Magic Studio</h3>
+    <p class="blurb">大众设计平台上的 AI 套件：文生图、改背景、写文案等。</p>
+    <span class="item-meta"><span class="badge">设计</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/deepl/" data-tool
+<a class="item" href="/ai-hao-wu/tool/deepl/" data-tool
   data-search="deepl 以自然度见长的机器翻译，欧语与中英场景口碑好。 翻译 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">翻译</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>D</span></div>
-  <h3>DeepL</h3>
-  <p class="blurb">以自然度见长的机器翻译，欧语与中英场景口碑好。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="translation">
+  <span class="item-mark" aria-hidden="true">D</span>
+  <span class="item-body">
+    <h3>DeepL</h3>
+    <p class="blurb">以自然度见长的机器翻译，欧语与中英场景口碑好。</p>
+    <span class="item-meta"><span class="badge">翻译</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/otter-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/otter-ai/" data-tool
   data-search="otter.ai 会议录音转写与摘要，适合英文会议记录。 会议转写 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">会议转写</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>O</span></div>
-  <h3>Otter.ai</h3>
-  <p class="blurb">会议录音转写与摘要，适合英文会议记录。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="meetings">
+  <span class="item-mark" aria-hidden="true">O</span>
+  <span class="item-body">
+    <h3>Otter.ai</h3>
+    <p class="blurb">会议录音转写与摘要，适合英文会议记录。</p>
+    <span class="item-meta"><span class="badge">会议转写</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/zapier/" data-tool
+<a class="item" href="/ai-hao-wu/tool/zapier/" data-tool
   data-search="zapier 无代码把上千款 saas 连起来，也能加 ai 步骤。 自动化 freemium api mcp" data-pricing="Freemium"
-  data-api="1" data-mcp="1">
-  <div class="card-top">
-    <span class="truncate">自动化</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>Z</span></div>
-  <h3>Zapier</h3>
-  <p class="blurb">无代码把上千款 SaaS 连起来，也能加 AI 步骤。</p>
-  <p class="meta-line">Freemium / API / MCP</p>
+  data-api="1" data-mcp="1"
+  data-category="automation">
+  <span class="item-mark" aria-hidden="true">Z</span>
+  <span class="item-body">
+    <h3>Zapier</h3>
+    <p class="blurb">无代码把上千款 SaaS 连起来，也能加 AI 步骤。</p>
+    <span class="item-meta"><span class="badge">自动化</span><span class="badge">免费增值</span><span class="badge">API</span><span class="badge">MCP</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/kimi/" data-tool
+<a class="item" href="/ai-hao-wu/tool/kimi/" data-tool
   data-search="kimi 月之暗面推出的长文本中文助手，擅长读长文与联网问答。 ai 助手 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>K</span></div>
-  <h3>Kimi</h3>
-  <p class="blurb">月之暗面推出的长文本中文助手，擅长读长文与联网问答。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">K</span>
+  <span class="item-body">
+    <h3>Kimi</h3>
+    <p class="blurb">月之暗面推出的长文本中文助手，擅长读长文与联网问答。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/deepseek/" data-tool
+<a class="item" href="/ai-hao-wu/tool/deepseek/" data-tool
   data-search="deepseek 深度求索的高性价比大模型，对话与代码能力都常被提到。 ai 助手 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>D</span></div>
-  <h3>DeepSeek</h3>
-  <p class="blurb">深度求索的高性价比大模型，对话与代码能力都常被提到。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">D</span>
+  <span class="item-body">
+    <h3>DeepSeek</h3>
+    <p class="blurb">深度求索的高性价比大模型，对话与代码能力都常被提到。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/windsurf/" data-tool
+<a class="item" href="/ai-hao-wu/tool/windsurf/" data-tool
   data-search="windsurf codeium 团队的 ai ide，强调代理式改代码与级联编辑。 软件开发 freemium  mcp" data-pricing="Freemium"
-  data-api="0" data-mcp="1">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>W</span></div>
-  <h3>Windsurf</h3>
-  <p class="blurb">Codeium 团队的 AI IDE，强调代理式改代码与级联编辑。</p>
-  <p class="meta-line">Freemium / MCP</p>
+  data-api="0" data-mcp="1"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">W</span>
+  <span class="item-body">
+    <h3>Windsurf</h3>
+    <p class="blurb">Codeium 团队的 AI IDE，强调代理式改代码与级联编辑。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">MCP</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/stability-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/stability-ai/" data-tool
   data-search="stability ai stable diffusion 系列背后的公司，提供 api 与开源权重。 图像 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">图像</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>S</span></div>
-  <h3>Stability AI</h3>
-  <p class="blurb">Stable Diffusion 系列背后的公司，提供 API 与开源权重。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="image">
+  <span class="item-mark" aria-hidden="true">S</span>
+  <span class="item-body">
+    <h3>Stability AI</h3>
+    <p class="blurb">Stable Diffusion 系列背后的公司，提供 API 与开源权重。</p>
+    <span class="item-meta"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/kling/" data-tool
+<a class="item" href="/ai-hao-wu/tool/kling/" data-tool
   data-search="可灵 kling 快手系文生视频产品，中文用户里讨论度很高。 视频 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">视频</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>K</span></div>
-  <h3>可灵 Kling</h3>
-  <p class="blurb">快手系文生视频产品，中文用户里讨论度很高。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="video">
+  <span class="item-mark" aria-hidden="true">K</span>
+  <span class="item-body">
+    <h3>可灵 Kling</h3>
+    <p class="blurb">快手系文生视频产品，中文用户里讨论度很高。</p>
+    <span class="item-meta"><span class="badge">视频</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/openai-whisper/" data-tool
+<a class="item" href="/ai-hao-wu/tool/openai-whisper/" data-tool
   data-search="openai whisper 开源语音识别模型，本地转写与 api 转写都行。 语音 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">语音</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>O</span></div>
-  <h3>OpenAI Whisper</h3>
-  <p class="blurb">开源语音识别模型，本地转写与 API 转写都行。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="voice">
+  <span class="item-mark" aria-hidden="true">O</span>
+  <span class="item-body">
+    <h3>OpenAI Whisper</h3>
+    <p class="blurb">开源语音识别模型，本地转写与 API 转写都行。</p>
+    <span class="item-meta"><span class="badge">语音</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/figma-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/figma-ai/" data-tool
   data-search="figma ai figma 内的 ai 能力，辅助改文案、出图层与设计探索。 设计 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">设计</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>F</span></div>
-  <h3>Figma AI</h3>
-  <p class="blurb">Figma 内的 AI 能力，辅助改文案、出图层与设计探索。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="design">
+  <span class="item-mark" aria-hidden="true">F</span>
+  <span class="item-body">
+    <h3>Figma AI</h3>
+    <p class="blurb">Figma 内的 AI 能力，辅助改文案、出图层与设计探索。</p>
+    <span class="item-meta"><span class="badge">设计</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/jasper/" data-tool
+<a class="item" href="/ai-hao-wu/tool/jasper/" data-tool
   data-search="jasper 面向品牌营销团队的 ai 文案与内容平台。 营销 paid api " data-pricing="Paid"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">营销</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>J</span></div>
-  <h3>Jasper</h3>
-  <p class="blurb">面向品牌营销团队的 AI 文案与内容平台。</p>
-  <p class="meta-line">Paid / API</p>
+  data-api="1" data-mcp="0"
+  data-category="marketing">
+  <span class="item-mark" aria-hidden="true">J</span>
+  <span class="item-body">
+    <h3>Jasper</h3>
+    <p class="blurb">面向品牌营销团队的 AI 文案与内容平台。</p>
+    <span class="item-meta"><span class="badge">营销</span><span class="badge">付费</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/immersive-translate/" data-tool
+<a class="item" href="/ai-hao-wu/tool/immersive-translate/" data-tool
   data-search="沉浸式翻译 双语对照阅读网页与电子书的翻译扩展。 翻译 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">翻译</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>沉</span></div>
-  <h3>沉浸式翻译</h3>
-  <p class="blurb">双语对照阅读网页与电子书的翻译扩展。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="translation">
+  <span class="item-mark" aria-hidden="true">沉</span>
+  <span class="item-body">
+    <h3>沉浸式翻译</h3>
+    <p class="blurb">双语对照阅读网页与电子书的翻译扩展。</p>
+    <span class="item-meta"><span class="badge">翻译</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/udio/" data-tool
+<a class="item" href="/ai-hao-wu/tool/udio/" data-tool
   data-search="udio 另一家强势 ai 作曲产品，风格可控性讨论多。 音乐 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">音乐</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>U</span></div>
-  <h3>Udio</h3>
-  <p class="blurb">另一家强势 AI 作曲产品，风格可控性讨论多。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="music">
+  <span class="item-mark" aria-hidden="true">U</span>
+  <span class="item-body">
+    <h3>Udio</h3>
+    <p class="blurb">另一家强势 AI 作曲产品，风格可控性讨论多。</p>
+    <span class="item-meta"><span class="badge">音乐</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/tongyi-qianwen/" data-tool
+<a class="item" href="/ai-hao-wu/tool/tongyi-qianwen/" data-tool
   data-search="通义千问 阿里云通义系列对话产品，覆盖办公、编程与多模态。 ai 助手 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>通</span></div>
-  <h3>通义千问</h3>
-  <p class="blurb">阿里云通义系列对话产品，覆盖办公、编程与多模态。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">通</span>
+  <span class="item-body">
+    <h3>通义千问</h3>
+    <p class="blurb">阿里云通义系列对话产品，覆盖办公、编程与多模态。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/wenxin-yiyan/" data-tool
+<a class="item" href="/ai-hao-wu/tool/wenxin-yiyan/" data-tool
   data-search="文心一言 百度推出的中文对话助手，和搜索、文心大模型生态相连。 ai 助手 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>文</span></div>
-  <h3>文心一言</h3>
-  <p class="blurb">百度推出的中文对话助手，和搜索、文心大模型生态相连。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">文</span>
+  <span class="item-body">
+    <h3>文心一言</h3>
+    <p class="blurb">百度推出的中文对话助手，和搜索、文心大模型生态相连。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/v0/" data-tool
+<a class="item" href="/ai-hao-wu/tool/v0/" data-tool
   data-search="v0 vercel 的 ui 生成工具，用自然语言快速出前端界面。 软件开发 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>V</span></div>
-  <h3>v0</h3>
-  <p class="blurb">Vercel 的 UI 生成工具，用自然语言快速出前端界面。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">V</span>
+  <span class="item-body">
+    <h3>v0</h3>
+    <p class="blurb">Vercel 的 UI 生成工具，用自然语言快速出前端界面。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/leonardo-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/leonardo-ai/" data-tool
   data-search="leonardo.ai 面向游戏与资产生成的 ai 图像平台，模型与工作流较多。 图像 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">图像</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>L</span></div>
-  <h3>Leonardo.AI</h3>
-  <p class="blurb">面向游戏与资产生成的 AI 图像平台，模型与工作流较多。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="image">
+  <span class="item-mark" aria-hidden="true">L</span>
+  <span class="item-body">
+    <h3>Leonardo.AI</h3>
+    <p class="blurb">面向游戏与资产生成的 AI 图像平台，模型与工作流较多。</p>
+    <span class="item-meta"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/luma-dream-machine/" data-tool
+<a class="item" href="/ai-hao-wu/tool/luma-dream-machine/" data-tool
   data-search="luma dream machine luma 的视频生成产品，运动与场景连贯性常被称道。 视频 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">视频</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>L</span></div>
-  <h3>Luma Dream Machine</h3>
-  <p class="blurb">Luma 的视频生成产品，运动与场景连贯性常被称道。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="video">
+  <span class="item-mark" aria-hidden="true">L</span>
+  <span class="item-body">
+    <h3>Luma Dream Machine</h3>
+    <p class="blurb">Luma 的视频生成产品，运动与场景连贯性常被称道。</p>
+    <span class="item-meta"><span class="badge">视频</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/deepgram/" data-tool
+<a class="item" href="/ai-hao-wu/tool/deepgram/" data-tool
   data-search="deepgram 面向开发者的语音转写与语音代理 api。 语音 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">语音</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>D</span></div>
-  <h3>Deepgram</h3>
-  <p class="blurb">面向开发者的语音转写与语音代理 API。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="voice">
+  <span class="item-mark" aria-hidden="true">D</span>
+  <span class="item-body">
+    <h3>Deepgram</h3>
+    <p class="blurb">面向开发者的语音转写与语音代理 API。</p>
+    <span class="item-meta"><span class="badge">语音</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/elicit/" data-tool
+<a class="item" href="/ai-hao-wu/tool/elicit/" data-tool
   data-search="elicit 面向文献综述的研究助手，帮找论文、抽结论。 研究 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">研究</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>E</span></div>
-  <h3>Elicit</h3>
-  <p class="blurb">面向文献综述的研究助手，帮找论文、抽结论。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="research">
+  <span class="item-mark" aria-hidden="true">E</span>
+  <span class="item-body">
+    <h3>Elicit</h3>
+    <p class="blurb">面向文献综述的研究助手，帮找论文、抽结论。</p>
+    <span class="item-meta"><span class="badge">研究</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/copy-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/copy-ai/" data-tool
   data-search="copy.ai gtm 向的 ai 工作流，覆盖销售与营销自动化文案。 营销 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">营销</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>C</span></div>
-  <h3>Copy.ai</h3>
-  <p class="blurb">GTM 向的 AI 工作流，覆盖销售与营销自动化文案。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="marketing">
+  <span class="item-mark" aria-hidden="true">C</span>
+  <span class="item-body">
+    <h3>Copy.ai</h3>
+    <p class="blurb">GTM 向的 AI 工作流，覆盖销售与营销自动化文案。</p>
+    <span class="item-meta"><span class="badge">营销</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/fireflies/" data-tool
+<a class="item" href="/ai-hao-wu/tool/fireflies/" data-tool
   data-search="fireflies.ai 自动入会记录、转写并整理行动项的会议助手。 会议转写 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">会议转写</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>F</span></div>
-  <h3>Fireflies.ai</h3>
-  <p class="blurb">自动入会记录、转写并整理行动项的会议助手。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="meetings">
+  <span class="item-mark" aria-hidden="true">F</span>
+  <span class="item-body">
+    <h3>Fireflies.ai</h3>
+    <p class="blurb">自动入会记录、转写并整理行动项的会议助手。</p>
+    <span class="item-meta"><span class="badge">会议转写</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/make/" data-tool
+<a class="item" href="/ai-hao-wu/tool/make/" data-tool
   data-search="make 可视化场景自动化，分支与数据映射很灵活。 自动化 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">自动化</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>M</span></div>
-  <h3>Make</h3>
-  <p class="blurb">可视化场景自动化，分支与数据映射很灵活。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="automation">
+  <span class="item-mark" aria-hidden="true">M</span>
+  <span class="item-body">
+    <h3>Make</h3>
+    <p class="blurb">可视化场景自动化，分支与数据映射很灵活。</p>
+    <span class="item-meta"><span class="badge">自动化</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/hubspot-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/hubspot-ai/" data-tool
   data-search="hubspot ai crm 里的内容撰写、报告与销售助手能力。 销售 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">销售</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>H</span></div>
-  <h3>HubSpot AI</h3>
-  <p class="blurb">CRM 里的内容撰写、报告与销售助手能力。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="sales">
+  <span class="item-mark" aria-hidden="true">H</span>
+  <span class="item-body">
+    <h3>HubSpot AI</h3>
+    <p class="blurb">CRM 里的内容撰写、报告与销售助手能力。</p>
+    <span class="item-meta"><span class="badge">销售</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/poe/" data-tool
+<a class="item" href="/ai-hao-wu/tool/poe/" data-tool
   data-search="poe 一个入口试用多种模型与机器人的聚合平台。 ai 助手 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>P</span></div>
-  <h3>Poe</h3>
-  <p class="blurb">一个入口试用多种模型与机器人的聚合平台。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">P</span>
+  <span class="item-body">
+    <h3>Poe</h3>
+    <p class="blurb">一个入口试用多种模型与机器人的聚合平台。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/character-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/character-ai/" data-tool
   data-search="character.ai 角色扮演与人格化聊天平台，偏娱乐与陪伴向。 ai 助手 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">AI 助手</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>C</span></div>
-  <h3>Character.AI</h3>
-  <p class="blurb">角色扮演与人格化聊天平台，偏娱乐与陪伴向。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="ai-assistants">
+  <span class="item-mark" aria-hidden="true">C</span>
+  <span class="item-body">
+    <h3>Character.AI</h3>
+    <p class="blurb">角色扮演与人格化聊天平台，偏娱乐与陪伴向。</p>
+    <span class="item-meta"><span class="badge">AI 助手</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/replit-agent/" data-tool
+<a class="item" href="/ai-hao-wu/tool/replit-agent/" data-tool
   data-search="replit agent 浏览器里写跑部署的一站式环境，带 ai 搭项目能力。 软件开发 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>R</span></div>
-  <h3>Replit Agent</h3>
-  <p class="blurb">浏览器里写跑部署的一站式环境，带 AI 搭项目能力。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">R</span>
+  <span class="item-body">
+    <h3>Replit Agent</h3>
+    <p class="blurb">浏览器里写跑部署的一站式环境，带 AI 搭项目能力。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/ideogram/" data-tool
+<a class="item" href="/ai-hao-wu/tool/ideogram/" data-tool
   data-search="ideogram 擅长把文字排进画面的文生图工具，做海报很方便。 图像 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">图像</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>I</span></div>
-  <h3>Ideogram</h3>
-  <p class="blurb">擅长把文字排进画面的文生图工具，做海报很方便。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="image">
+  <span class="item-mark" aria-hidden="true">I</span>
+  <span class="item-body">
+    <h3>Ideogram</h3>
+    <p class="blurb">擅长把文字排进画面的文生图工具，做海报很方便。</p>
+    <span class="item-meta"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/heygen/" data-tool
+<a class="item" href="/ai-hao-wu/tool/heygen/" data-tool
   data-search="heygen 数字人讲解视频平台，适合培训与营销口播。 视频 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">视频</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>H</span></div>
-  <h3>HeyGen</h3>
-  <p class="blurb">数字人讲解视频平台，适合培训与营销口播。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="video">
+  <span class="item-mark" aria-hidden="true">H</span>
+  <span class="item-body">
+    <h3>HeyGen</h3>
+    <p class="blurb">数字人讲解视频平台，适合培训与营销口播。</p>
+    <span class="item-meta"><span class="badge">视频</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/murf/" data-tool
+<a class="item" href="/ai-hao-wu/tool/murf/" data-tool
   data-search="murf 工作室式 ai 配音，面向视频、课程与广告旁白。 语音 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">语音</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>M</span></div>
-  <h3>Murf</h3>
-  <p class="blurb">工作室式 AI 配音，面向视频、课程与广告旁白。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="voice">
+  <span class="item-mark" aria-hidden="true">M</span>
+  <span class="item-body">
+    <h3>Murf</h3>
+    <p class="blurb">工作室式 AI 配音，面向视频、课程与广告旁白。</p>
+    <span class="item-meta"><span class="badge">语音</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/consensus/" data-tool
+<a class="item" href="/ai-hao-wu/tool/consensus/" data-tool
   data-search="consensus 用科研论文回答问题的搜索引擎，突出证据立场。 研究 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">研究</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>C</span></div>
-  <h3>Consensus</h3>
-  <p class="blurb">用科研论文回答问题的搜索引擎，突出证据立场。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="research">
+  <span class="item-mark" aria-hidden="true">C</span>
+  <span class="item-body">
+    <h3>Consensus</h3>
+    <p class="blurb">用科研论文回答问题的搜索引擎，突出证据立场。</p>
+    <span class="item-meta"><span class="badge">研究</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/writesonic/" data-tool
+<a class="item" href="/ai-hao-wu/tool/writesonic/" data-tool
   data-search="writesonic seo 与文章生成工具，带搜索向优化辅助。 内容创作 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">内容创作</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>W</span></div>
-  <h3>Writesonic</h3>
-  <p class="blurb">SEO 与文章生成工具，带搜索向优化辅助。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="content">
+  <span class="item-mark" aria-hidden="true">W</span>
+  <span class="item-body">
+    <h3>Writesonic</h3>
+    <p class="blurb">SEO 与文章生成工具，带搜索向优化辅助。</p>
+    <span class="item-meta"><span class="badge">内容创作</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/krisp/" data-tool
+<a class="item" href="/ai-hao-wu/tool/krisp/" data-tool
   data-search="krisp 通话降噪 + 会议转写摘要，远程办公常用。 会议转写 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">会议转写</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>K</span></div>
-  <h3>Krisp</h3>
-  <p class="blurb">通话降噪 + 会议转写摘要，远程办公常用。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="meetings">
+  <span class="item-mark" aria-hidden="true">K</span>
+  <span class="item-body">
+    <h3>Krisp</h3>
+    <p class="blurb">通话降噪 + 会议转写摘要，远程办公常用。</p>
+    <span class="item-meta"><span class="badge">会议转写</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/n8n/" data-tool
+<a class="item" href="/ai-hao-wu/tool/n8n/" data-tool
   data-search="n8n 可自托管的工作流引擎，开发者可控性更强。 自动化 freemium api mcp" data-pricing="Freemium"
-  data-api="1" data-mcp="1">
-  <div class="card-top">
-    <span class="truncate">自动化</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>N</span></div>
-  <h3>n8n</h3>
-  <p class="blurb">可自托管的工作流引擎，开发者可控性更强。</p>
-  <p class="meta-line">Freemium / API / MCP</p>
+  data-api="1" data-mcp="1"
+  data-category="automation">
+  <span class="item-mark" aria-hidden="true">N</span>
+  <span class="item-body">
+    <h3>n8n</h3>
+    <p class="blurb">可自托管的工作流引擎，开发者可控性更强。</p>
+    <span class="item-meta"><span class="badge">自动化</span><span class="badge">免费增值</span><span class="badge">API</span><span class="badge">MCP</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/julius/" data-tool
+<a class="item" href="/ai-hao-wu/tool/julius/" data-tool
   data-search="julius ai 上传表格就能用对话做分析与出图的数据助手。 数据 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">数据</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>J</span></div>
-  <h3>Julius AI</h3>
-  <p class="blurb">上传表格就能用对话做分析与出图的数据助手。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="data">
+  <span class="item-mark" aria-hidden="true">J</span>
+  <span class="item-body">
+    <h3>Julius AI</h3>
+    <p class="blurb">上传表格就能用对话做分析与出图的数据助手。</p>
+    <span class="item-meta"><span class="badge">数据</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/huggingface/" data-tool
+<a class="item" href="/ai-hao-wu/tool/huggingface/" data-tool
   data-search="hugging face 模型、数据集与 spaces 的开源 ai 社区与托管平台。 软件开发 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>H</span></div>
-  <h3>Hugging Face</h3>
-  <p class="blurb">模型、数据集与 Spaces 的开源 AI 社区与托管平台。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">H</span>
+  <span class="item-body">
+    <h3>Hugging Face</h3>
+    <p class="blurb">模型、数据集与 Spaces 的开源 AI 社区与托管平台。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/replicate/" data-tool
+<a class="item" href="/ai-hao-wu/tool/replicate/" data-tool
   data-search="replicate 按次计费运行开源模型的云 api，省去自己管 gpu。 软件开发 paid api " data-pricing="Paid"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>R</span></div>
-  <h3>Replicate</h3>
-  <p class="blurb">按次计费运行开源模型的云 API，省去自己管 GPU。</p>
-  <p class="meta-line">Paid / API</p>
+  data-api="1" data-mcp="0"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">R</span>
+  <span class="item-body">
+    <h3>Replicate</h3>
+    <p class="blurb">按次计费运行开源模型的云 API，省去自己管 GPU。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">付费</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/adobe-firefly/" data-tool
+<a class="item" href="/ai-hao-wu/tool/adobe-firefly/" data-tool
   data-search="adobe firefly adobe 生成式模型，嵌在 photoshop 等创意云应用里。 图像 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">图像</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>A</span></div>
-  <h3>Adobe Firefly</h3>
-  <p class="blurb">Adobe 生成式模型，嵌在 Photoshop 等创意云应用里。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="image">
+  <span class="item-mark" aria-hidden="true">A</span>
+  <span class="item-body">
+    <h3>Adobe Firefly</h3>
+    <p class="blurb">Adobe 生成式模型，嵌在 Photoshop 等创意云应用里。</p>
+    <span class="item-meta"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/synthesia/" data-tool
+<a class="item" href="/ai-hao-wu/tool/synthesia/" data-tool
   data-search="synthesia 企业向 ai 视频，用虚拟主播做培训与内部沟通。 视频 paid api " data-pricing="Paid"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">视频</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>S</span></div>
-  <h3>Synthesia</h3>
-  <p class="blurb">企业向 AI 视频，用虚拟主播做培训与内部沟通。</p>
-  <p class="meta-line">Paid / API</p>
+  data-api="1" data-mcp="0"
+  data-category="video">
+  <span class="item-mark" aria-hidden="true">S</span>
+  <span class="item-body">
+    <h3>Synthesia</h3>
+    <p class="blurb">企业向 AI 视频，用虚拟主播做培训与内部沟通。</p>
+    <span class="item-meta"><span class="badge">视频</span><span class="badge">付费</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/mem/" data-tool
+<a class="item" href="/ai-hao-wu/tool/mem/" data-tool
   data-search="mem 自组织笔记，强调自动关联与事后可搜回。 生产力 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">生产力</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>M</span></div>
-  <h3>Mem</h3>
-  <p class="blurb">自组织笔记，强调自动关联与事后可搜回。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="productivity">
+  <span class="item-mark" aria-hidden="true">M</span>
+  <span class="item-body">
+    <h3>Mem</h3>
+    <p class="blurb">自组织笔记，强调自动关联与事后可搜回。</p>
+    <span class="item-meta"><span class="badge">生产力</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/framer-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/framer-ai/" data-tool
   data-search="framer ai 用 ai 起稿网站，再在可视化画布里精修上线。 设计 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">设计</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>F</span></div>
-  <h3>Framer AI</h3>
-  <p class="blurb">用 AI 起稿网站，再在可视化画布里精修上线。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="design">
+  <span class="item-mark" aria-hidden="true">F</span>
+  <span class="item-body">
+    <h3>Framer AI</h3>
+    <p class="blurb">用 AI 起稿网站，再在可视化画布里精修上线。</p>
+    <span class="item-meta"><span class="badge">设计</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/grammarly/" data-tool
+<a class="item" href="/ai-hao-wu/tool/grammarly/" data-tool
   data-search="grammarly 英文写作润色与语法检查，办公邮件党常用。 内容创作 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">内容创作</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>G</span></div>
-  <h3>Grammarly</h3>
-  <p class="blurb">英文写作润色与语法检查，办公邮件党常用。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="content">
+  <span class="item-mark" aria-hidden="true">G</span>
+  <span class="item-body">
+    <h3>Grammarly</h3>
+    <p class="blurb">英文写作润色与语法检查，办公邮件党常用。</p>
+    <span class="item-meta"><span class="badge">内容创作</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/descript/" data-tool
+<a class="item" href="/ai-hao-wu/tool/descript/" data-tool
   data-search="descript 按文本剪辑音视频，播客与教程创作者友好。 会议转写 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">会议转写</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>D</span></div>
-  <h3>Descript</h3>
-  <p class="blurb">按文本剪辑音视频，播客与教程创作者友好。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="meetings">
+  <span class="item-mark" aria-hidden="true">D</span>
+  <span class="item-body">
+    <h3>Descript</h3>
+    <p class="blurb">按文本剪辑音视频，播客与教程创作者友好。</p>
+    <span class="item-meta"><span class="badge">会议转写</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/intercom-fin/" data-tool
+<a class="item" href="/ai-hao-wu/tool/intercom-fin/" data-tool
   data-search="intercom fin intercom 的 ai 客服代理，基于帮助中心自动回复。 客户支持 paid api " data-pricing="Paid"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">客户支持</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>I</span></div>
-  <h3>Intercom Fin</h3>
-  <p class="blurb">Intercom 的 AI 客服代理，基于帮助中心自动回复。</p>
-  <p class="meta-line">Paid / API</p>
+  data-api="1" data-mcp="0"
+  data-category="customer-support">
+  <span class="item-mark" aria-hidden="true">I</span>
+  <span class="item-body">
+    <h3>Intercom Fin</h3>
+    <p class="blurb">Intercom 的 AI 客服代理，基于帮助中心自动回复。</p>
+    <span class="item-meta"><span class="badge">客户支持</span><span class="badge">付费</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/apollo-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/apollo-ai/" data-tool
   data-search="apollo.io b2b 线索数据库 + 序列外联，带 ai 写邮件。 销售 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">销售</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>A</span></div>
-  <h3>Apollo.io</h3>
-  <p class="blurb">B2B 线索数据库 + 序列外联，带 AI 写邮件。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="sales">
+  <span class="item-mark" aria-hidden="true">A</span>
+  <span class="item-body">
+    <h3>Apollo.io</h3>
+    <p class="blurb">B2B 线索数据库 + 序列外联，带 AI 写邮件。</p>
+    <span class="item-meta"><span class="badge">销售</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/khanmigo/" data-tool
+<a class="item" href="/ai-hao-wu/tool/khanmigo/" data-tool
   data-search="khanmigo 可汗学院的 ai 导师，强调引导思考而不是直接给答案。 教育 paid  " data-pricing="Paid"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">教育</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>K</span></div>
-  <h3>Khanmigo</h3>
-  <p class="blurb">可汗学院的 AI 导师，强调引导思考而不是直接给答案。</p>
-  <p class="meta-line">Paid</p>
+  data-api="0" data-mcp="0"
+  data-category="education">
+  <span class="item-mark" aria-hidden="true">K</span>
+  <span class="item-body">
+    <h3>Khanmigo</h3>
+    <p class="blurb">可汗学院的 AI 导师，强调引导思考而不是直接给答案。</p>
+    <span class="item-meta"><span class="badge">教育</span><span class="badge">付费</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/snyk-deepcode/" data-tool
+<a class="item" href="/ai-hao-wu/tool/snyk-deepcode/" data-tool
   data-search="snyk code 开发阶段的 ai/静态分析安全扫描，找漏洞更早。 安全 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">安全</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>S</span></div>
-  <h3>Snyk Code</h3>
-  <p class="blurb">开发阶段的 AI/静态分析安全扫描，找漏洞更早。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="security">
+  <span class="item-mark" aria-hidden="true">S</span>
+  <span class="item-body">
+    <h3>Snyk Code</h3>
+    <p class="blurb">开发阶段的 AI/静态分析安全扫描，找漏洞更早。</p>
+    <span class="item-meta"><span class="badge">安全</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/phind/" data-tool
+<a class="item" href="/ai-hao-wu/tool/phind/" data-tool
   data-search="phind 偏开发者搜索与答疑的 ai 引擎，贴代码场景。 软件开发 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>P</span></div>
-  <h3>Phind</h3>
-  <p class="blurb">偏开发者搜索与答疑的 AI 引擎，贴代码场景。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">P</span>
+  <span class="item-body">
+    <h3>Phind</h3>
+    <p class="blurb">偏开发者搜索与答疑的 AI 引擎，贴代码场景。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/tabnine/" data-tool
+<a class="item" href="/ai-hao-wu/tool/tabnine/" data-tool
   data-search="tabnine 可私有化部署取向的代码补全助手，强调代码不出域。 软件开发 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>T</span></div>
-  <h3>Tabnine</h3>
-  <p class="blurb">可私有化部署取向的代码补全助手，强调代码不出域。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">T</span>
+  <span class="item-body">
+    <h3>Tabnine</h3>
+    <p class="blurb">可私有化部署取向的代码补全助手，强调代码不出域。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/remove-bg/" data-tool
+<a class="item" href="/ai-hao-wu/tool/remove-bg/" data-tool
   data-search="remove.bg 一键抠图去背景，电商主图与证件照常用。 图像 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">图像</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>R</span></div>
-  <h3>remove.bg</h3>
-  <p class="blurb">一键抠图去背景，电商主图与证件照常用。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="image">
+  <span class="item-mark" aria-hidden="true">R</span>
+  <span class="item-body">
+    <h3>remove.bg</h3>
+    <p class="blurb">一键抠图去背景，电商主图与证件照常用。</p>
+    <span class="item-meta"><span class="badge">图像</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/capcut/" data-tool
+<a class="item" href="/ai-hao-wu/tool/capcut/" data-tool
   data-search="剪映 / capcut 大众向剪辑工具，内置字幕、特效与部分 ai 能力。 视频 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">视频</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>C</span></div>
-  <h3>剪映 / CapCut</h3>
-  <p class="blurb">大众向剪辑工具，内置字幕、特效与部分 AI 能力。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="video">
+  <span class="item-mark" aria-hidden="true">C</span>
+  <span class="item-body">
+    <h3>剪映 / CapCut</h3>
+    <p class="blurb">大众向剪辑工具，内置字幕、特效与部分 AI 能力。</p>
+    <span class="item-meta"><span class="badge">视频</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/connected-papers/" data-tool
+<a class="item" href="/ai-hao-wu/tool/connected-papers/" data-tool
   data-search="connected papers 用图谱方式浏览相关论文，找研究脉络很直观。 研究 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">研究</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>C</span></div>
-  <h3>Connected Papers</h3>
-  <p class="blurb">用图谱方式浏览相关论文，找研究脉络很直观。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="research">
+  <span class="item-mark" aria-hidden="true">C</span>
+  <span class="item-body">
+    <h3>Connected Papers</h3>
+    <p class="blurb">用图谱方式浏览相关论文，找研究脉络很直观。</p>
+    <span class="item-meta"><span class="badge">研究</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/beautiful-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/beautiful-ai/" data-tool
   data-search="beautiful.ai 自动排版的演示文稿工具，少和像素较劲。 演示文稿 paid  " data-pricing="Paid"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">演示文稿</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>B</span></div>
-  <h3>Beautiful.ai</h3>
-  <p class="blurb">自动排版的演示文稿工具，少和像素较劲。</p>
-  <p class="meta-line">Paid</p>
+  data-api="0" data-mcp="0"
+  data-category="presentations">
+  <span class="item-mark" aria-hidden="true">B</span>
+  <span class="item-body">
+    <h3>Beautiful.ai</h3>
+    <p class="blurb">自动排版的演示文稿工具，少和像素较劲。</p>
+    <span class="item-meta"><span class="badge">演示文稿</span><span class="badge">付费</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/mubert/" data-tool
+<a class="item" href="/ai-hao-wu/tool/mubert/" data-tool
   data-search="mubert 按情绪与场景生成免版税背景乐，适合视频与应用内嵌。 音乐 freemium api " data-pricing="Freemium"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">音乐</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>M</span></div>
-  <h3>Mubert</h3>
-  <p class="blurb">按情绪与场景生成免版税背景乐，适合视频与应用内嵌。</p>
-  <p class="meta-line">Freemium / API</p>
+  data-api="1" data-mcp="0"
+  data-category="music">
+  <span class="item-mark" aria-hidden="true">M</span>
+  <span class="item-body">
+    <h3>Mubert</h3>
+    <p class="blurb">按情绪与场景生成免版税背景乐，适合视频与应用内嵌。</p>
+    <span class="item-meta"><span class="badge">音乐</span><span class="badge">免费增值</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/zendesk-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/zendesk-ai/" data-tool
   data-search="zendesk ai 工单分类、回复建议与机器人，嵌在 zendesk 服务云。 客户支持 paid api " data-pricing="Paid"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">客户支持</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>Z</span></div>
-  <h3>Zendesk AI</h3>
-  <p class="blurb">工单分类、回复建议与机器人，嵌在 Zendesk 服务云。</p>
-  <p class="meta-line">Paid / API</p>
+  data-api="1" data-mcp="0"
+  data-category="customer-support">
+  <span class="item-mark" aria-hidden="true">Z</span>
+  <span class="item-body">
+    <h3>Zendesk AI</h3>
+    <p class="blurb">工单分类、回复建议与机器人，嵌在 Zendesk 服务云。</p>
+    <span class="item-meta"><span class="badge">客户支持</span><span class="badge">付费</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/tableau-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/tableau-ai/" data-tool
   data-search="tableau ai / einstein 商业智能里的问答与洞察辅助（随 salesforce / tableau 套件）。 数据 paid api " data-pricing="Paid"
-  data-api="1" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">数据</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>T</span></div>
-  <h3>Tableau AI / Einstein</h3>
-  <p class="blurb">商业智能里的问答与洞察辅助（随 Salesforce / Tableau 套件）。</p>
-  <p class="meta-line">Paid / API</p>
+  data-api="1" data-mcp="0"
+  data-category="data">
+  <span class="item-mark" aria-hidden="true">T</span>
+  <span class="item-body">
+    <h3>Tableau AI / Einstein</h3>
+    <p class="blurb">商业智能里的问答与洞察辅助（随 Salesforce / Tableau 套件）。</p>
+    <span class="item-meta"><span class="badge">数据</span><span class="badge">付费</span><span class="badge">API</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/duolingo-max/" data-tool
+<a class="item" href="/ai-hao-wu/tool/duolingo-max/" data-tool
   data-search="duolingo max 语言学习 app 的高阶订阅，含 ai 讲解与角色练习。 教育 paid  " data-pricing="Paid"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">教育</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>D</span></div>
-  <h3>Duolingo Max</h3>
-  <p class="blurb">语言学习 App 的高阶订阅，含 AI 讲解与角色练习。</p>
-  <p class="meta-line">Paid</p>
+  data-api="0" data-mcp="0"
+  data-category="education">
+  <span class="item-mark" aria-hidden="true">D</span>
+  <span class="item-body">
+    <h3>Duolingo Max</h3>
+    <p class="blurb">语言学习 App 的高阶订阅，含 AI 讲解与角色练习。</p>
+    <span class="item-meta"><span class="badge">教育</span><span class="badge">付费</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/amazon-q-developer/" data-tool
+<a class="item" href="/ai-hao-wu/tool/amazon-q-developer/" data-tool
   data-search="amazon q developer aws 的开发者助手，补全之外也能帮搞云资源。 软件开发 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">软件开发</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>A</span></div>
-  <h3>Amazon Q Developer</h3>
-  <p class="blurb">AWS 的开发者助手，补全之外也能帮搞云资源。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="software-dev">
+  <span class="item-mark" aria-hidden="true">A</span>
+  <span class="item-body">
+    <h3>Amazon Q Developer</h3>
+    <p class="blurb">AWS 的开发者助手，补全之外也能帮搞云资源。</p>
+    <span class="item-meta"><span class="badge">软件开发</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/plus-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/plus-ai/" data-tool
   data-search="plus ai 直接在 ppt / google 幻灯片里生成与改稿的插件。 演示文稿 freemium  " data-pricing="Freemium"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">演示文稿</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>P</span></div>
-  <h3>Plus AI</h3>
-  <p class="blurb">直接在 PPT / Google 幻灯片里生成与改稿的插件。</p>
-  <p class="meta-line">Freemium</p>
+  data-api="0" data-mcp="0"
+  data-category="presentations">
+  <span class="item-mark" aria-hidden="true">P</span>
+  <span class="item-body">
+    <h3>Plus AI</h3>
+    <p class="blurb">直接在 PPT / Google 幻灯片里生成与改稿的插件。</p>
+    <span class="item-meta"><span class="badge">演示文稿</span><span class="badge">免费增值</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/github-advanced-security-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/github-advanced-security-ai/" data-tool
   data-search="github copilot autofix / 安全向能力 在代码扫描告警上给出 ai 修复建议（企业安全套件相关）。 安全 paid  " data-pricing="Paid"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">安全</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>G</span></div>
-  <h3>GitHub Copilot Autofix / 安全向能力</h3>
-  <p class="blurb">在代码扫描告警上给出 AI 修复建议（企业安全套件相关）。</p>
-  <p class="meta-line">Paid</p>
+  data-api="0" data-mcp="0"
+  data-category="security">
+  <span class="item-mark" aria-hidden="true">G</span>
+  <span class="item-body">
+    <h3>GitHub Copilot Autofix / 安全向能力</h3>
+    <p class="blurb">在代码扫描告警上给出 AI 修复建议（企业安全套件相关）。</p>
+    <span class="item-meta"><span class="badge">安全</span><span class="badge">付费</span></span>
+  </span>
 </a>
 
-<a class="card" href="/ai-hao-wu/tool/notion-mail-ai/" data-tool
+<a class="item" href="/ai-hao-wu/tool/notion-mail-ai/" data-tool
   data-search="superhuman 高速邮件客户端，带 ai 写信与整理收件箱。 生产力 paid  " data-pricing="Paid"
-  data-api="0" data-mcp="0">
-  <div class="card-top">
-    <span class="truncate">生产力</span>
-    <span class="ext" aria-hidden="true">↗</span>
-  </div>
-  <div class="card-shot" aria-hidden="true"><span>S</span></div>
-  <h3>Superhuman</h3>
-  <p class="blurb">高速邮件客户端，带 AI 写信与整理收件箱。</p>
-  <p class="meta-line">Paid</p>
+  data-api="0" data-mcp="0"
+  data-category="productivity">
+  <span class="item-mark" aria-hidden="true">S</span>
+  <span class="item-body">
+    <h3>Superhuman</h3>
+    <p class="blurb">高速邮件客户端，带 AI 写信与整理收件箱。</p>
+    <span class="item-meta"><span class="badge">生产力</span><span class="badge">付费</span></span>
+  </span>
 </a>
 
     </div>
@@ -1102,13 +989,10 @@
   </section>
 </main>
 <footer class="site-footer">
-  <div class="container inner">
+  <div class="wrap inner">
     <div>
-      <div class="brand" style="margin-bottom:.6rem">
-        <span class="brand-mark" aria-hidden="true">ai</span>
-        <strong>AI 好物</strong>
-      </div>
-      <p style="margin:0;max-width:34rem">独立非官方 AI 工具目录：按收录时间新到旧浏览，并标注公开可查的收费形态、API 与 MCP。与所列产品厂商无关，亦与 Best AI Things 或其他同名目录无关。描述自行撰写，请以各工具官网为准。</p>
+      <strong style="color:var(--text)">AI 好物</strong>
+      <p>独立非官方 AI 工具目录。与所列产品厂商无关，亦与 Best AI Things 或其他同名目录无关。描述依据公开信息自行撰写，价格与功能请以各工具官网为准。</p>
     </div>
     <div class="foot-links">
       <a href="/ai-hao-wu/">首页</a>

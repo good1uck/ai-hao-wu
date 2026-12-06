@@ -1,47 +1,62 @@
 (function () {
-  function bindSearch(input) {
-    if (!input) return;
-    const grid = document.getElementById('tool-grid');
-    if (!grid) return;
-    const cards = Array.from(grid.querySelectorAll('[data-tool]'));
-    const empty = document.getElementById('empty');
-    const chips = document.querySelectorAll('[data-filter]');
-    let mode = 'all';
+  const grid = document.getElementById("tool-list");
+  if (!grid) return;
 
-    function apply() {
-      const term = (input.value || '').trim().toLowerCase();
-      // sync twin search boxes
-      document.querySelectorAll('[data-search-input]').forEach((el) => {
-        if (el !== input && el.value !== input.value) el.value = input.value;
-      });
-      let shown = 0;
-      cards.forEach((card) => {
-        const hay = card.getAttribute('data-search') || '';
-        const price = (card.getAttribute('data-pricing') || '').toLowerCase();
-        const api = card.getAttribute('data-api') === '1';
-        const mcp = card.getAttribute('data-mcp') === '1';
-        let ok = !term || hay.includes(term);
-        if (ok && mode === 'free') ok = price === 'free' || price === 'freemium';
-        if (ok && mode === 'freemium') ok = price === 'freemium';
-        if (ok && mode === 'paid') ok = price === 'paid';
-        if (ok && mode === 'api') ok = api;
-        if (ok && mode === 'mcp') ok = mcp;
-        card.classList.toggle('hidden', !ok);
-        if (ok) shown += 1;
-      });
-      if (empty) empty.classList.toggle('hidden', shown > 0);
-    }
+  const cards = Array.from(grid.querySelectorAll("[data-tool]"));
+  const empty = document.getElementById("empty");
+  const inputs = Array.from(document.querySelectorAll("[data-search-input]"));
+  const chips = Array.from(document.querySelectorAll("[data-filter]"));
+  let mode = "all";
+  let cat = "all";
 
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        mode = chip.getAttribute('data-filter') || 'all';
-        apply();
-      });
+  function apply() {
+    const term = ((inputs[0] && inputs[0].value) || "").trim().toLowerCase();
+    inputs.forEach(function (el) {
+      if (el.value !== (inputs[0] ? inputs[0].value : "")) {
+        el.value = inputs[0] ? inputs[0].value : "";
+      }
     });
-    input.addEventListener('input', apply);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var hay = card.getAttribute("data-search") || "";
+      var price = (card.getAttribute("data-pricing") || "").toLowerCase();
+      var api = card.getAttribute("data-api") === "1";
+      var mcp = card.getAttribute("data-mcp") === "1";
+      var cslug = card.getAttribute("data-category") || "";
+      var ok = !term || hay.indexOf(term) !== -1;
+      if (ok && cat !== "all") ok = cslug === cat;
+      if (ok && mode === "free") ok = price === "free" || price === "freemium";
+      if (ok && mode === "paid") ok = price === "paid";
+      if (ok && mode === "api") ok = api;
+      if (ok && mode === "mcp") ok = mcp;
+      card.classList.toggle("hidden", !ok);
+      if (ok) shown += 1;
+    });
+    if (empty) empty.classList.toggle("hidden", shown > 0);
   }
 
-  document.querySelectorAll('[data-search-input]').forEach(bindSearch);
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var group = chip.getAttribute("data-group") || "filter";
+      chips.forEach(function (c) {
+        if ((c.getAttribute("data-group") || "filter") === group) {
+          c.classList.remove("active");
+        }
+      });
+      chip.classList.add("active");
+      if (group === "category") {
+        cat = chip.getAttribute("data-filter") || "all";
+      } else {
+        mode = chip.getAttribute("data-filter") || "all";
+      }
+      apply();
+    });
+  });
+
+  inputs.forEach(function (input) {
+    input.addEventListener("input", function () {
+      if (inputs[0] && input !== inputs[0]) inputs[0].value = input.value;
+      apply();
+    });
+  });
 })();
