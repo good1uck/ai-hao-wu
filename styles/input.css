@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-soft text-ink;
+  }
+}
+
+@layer components {
+  .badge {
+    @apply inline-flex max-w-full items-center truncate rounded-pill border border-line bg-soft px-2 py-0.5 text-[11px] font-medium text-mute;
+  }
+  .chip {
+    @apply inline-flex max-w-full cursor-pointer items-center rounded-pill border border-line bg-white px-2.5 py-1 text-xs font-medium text-mute transition-colors hover:border-hoverb hover:text-ink;
+  }
+  .chip-active {
+    @apply border-btn bg-btn text-white hover:border-btn hover:text-white;
+  }
+  .card-link {
+    @apply flex min-w-0 flex-col gap-3 rounded-card border border-line bg-white p-4 transition-colors hover:border-hoverb;
+  }
+  .kbd {
+    @apply inline-flex items-center rounded border border-line bg-soft px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-tight text-mute;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
