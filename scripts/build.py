@@ -287,6 +287,12 @@ def footer() -> str:
 """
 
 
+def cover_path(slug: str) -> str | None:
+    if (ROOT / "images" / "tools" / f"{slug}.webp").exists():
+        return href(f"/images/tools/{slug}.webp")
+    return None
+
+
 def tool_card(t: dict, index: int = 0, paginate: bool = False) -> str:
     cat = CATEGORIES.get(t["category"], {})
     cat_name = cat.get("name", "")
@@ -299,22 +305,17 @@ def tool_card(t: dict, index: int = 0, paginate: bool = False) -> str:
     meta_str = " / ".join(meta_parts)
 
     extra_cls = " hidden" if (paginate and index >= 24) else ""
-    cat_svg = icon(cat_icon_name(t["category"]), "h-4 w-4 text-[var(--ink-faint)]")
-    big_svg = icon(cat_icon_name(t["category"]), "h-12 w-12 text-[var(--ink)] opacity-[0.06]")
-
-    return f"""<article class="tool-card group{extra_cls}" data-tool data-index="{index}"
-  data-pricing="{esc(t.get('pricing','').lower())}"
-  data-api="{1 if t.get('api') else 0}"
-  data-mcp="{1 if t.get('mcp') else 0}"
-  data-category="{esc(t['category'])}">
-  <div class="mb-3 flex items-center justify-between gap-2">
-    <span class="truncate font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-faint)]">{esc(cat_name)}</span>
-    <a class="relative z-10 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--ink-faint)] transition-colors hover:bg-[var(--subtle)] hover:text-[var(--ink)]" href="{esc(t['url'])}" target="_blank" rel="noopener noreferrer" aria-label="访问 {esc(t['name'])} 官网" title="访问官网">
-      {icon('arrow-up-right', 'h-3.5 w-3.5')}
-    </a>
-  </div>
-
-  <div class="relative aspect-[16/10] overflow-hidden border border-[var(--border)] bg-[var(--subtle)]" aria-hidden="true">
+    img_src = cover_path(t["slug"])
+    if img_src:
+        loading = "eager" if index < 6 else "lazy"
+        fetch_prio = ' fetchpriority="high"' if index < 3 else ""
+        preview_html = f"""  <div class="relative aspect-[16/10] overflow-hidden border border-[var(--border)] bg-[var(--subtle)]">
+    <img src="{img_src}" alt="{esc(t['name'])} 首页封面" width="800" height="500" loading="{loading}" decoding="async"{fetch_prio} class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]">
+  </div>"""
+    else:
+        cat_svg = icon(cat_icon_name(t["category"]), "h-4 w-4 text-[var(--ink-faint)]")
+        big_svg = icon(cat_icon_name(t["category"]), "h-12 w-12 text-[var(--ink)] opacity-[0.06]")
+        preview_html = f"""  <div class="relative aspect-[16/10] overflow-hidden border border-[var(--border)] bg-[var(--subtle)]" aria-hidden="true">
     <div class="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5">
       <div class="flex items-center gap-1">
         <span class="h-1.5 w-1.5 rounded-full bg-[var(--border)]"></span>
@@ -331,7 +332,21 @@ def tool_card(t: dict, index: int = 0, paginate: bool = False) -> str:
       </div>
       <span class="mt-2.5 max-w-full truncate font-display text-sm font-semibold tracking-tight text-[var(--ink)]">{esc(t['name'])}</span>
     </div>
+  </div>"""
+
+    return f"""<article class="tool-card group{extra_cls}" data-tool data-index="{index}"
+  data-pricing="{esc(t.get('pricing','').lower())}"
+  data-api="{1 if t.get('api') else 0}"
+  data-mcp="{1 if t.get('mcp') else 0}"
+  data-category="{esc(t['category'])}">
+  <div class="mb-3 flex items-center justify-between gap-2">
+    <span class="truncate font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-faint)]">{esc(cat_name)}</span>
+    <a class="relative z-10 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--ink-faint)] transition-colors hover:bg-[var(--subtle)] hover:text-[var(--ink)]" href="{esc(t['url'])}" target="_blank" rel="noopener noreferrer" aria-label="访问 {esc(t['name'])} 官网" title="访问官网">
+      {icon('arrow-up-right', 'h-3.5 w-3.5')}
+    </a>
   </div>
+
+{preview_html}
 
   <h3 class="mt-4 text-lg font-semibold tracking-tight text-[var(--ink)]">
     <a class="no-underline after:absolute after:inset-0" href="{href('/tool/' + t['slug'] + '/')}">{esc(t['name'])}</a>
@@ -689,6 +704,22 @@ def build_tools() -> None:
         if t.get("mcp"):
             cap_pills.append('<span class="inline-flex items-center rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--ink)]">MCP</span>')
 
+        img_src = cover_path(t["slug"])
+        if img_src:
+            detail_preview_body = f'<img src="{img_src}" alt="{esc(t["name"])} 官网截图" width="800" height="500" decoding="async" fetchpriority="high" class="block aspect-[16/10] w-full object-cover object-top">'
+        else:
+            detail_preview_body = f"""        <div class="bg-dot-grid flex flex-col items-center justify-center px-6 py-14 text-center sm:py-16">
+          <div class="flex items-center gap-3">
+            <span class="inline-grid h-12 w-12 place-items-center rounded-md border border-[var(--border)] bg-[var(--surface)] font-mono text-lg font-bold text-[var(--ink)]">{esc(initial(t['name']))}</span>
+            <span class="inline-grid h-12 w-12 place-items-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]">{icon(cat_icon_name(cat['slug']), 'h-5 w-5')}</span>
+          </div>
+          <p class="mt-4 font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">{esc(t['name'])}</p>
+          <p class="mt-2 max-w-lg text-sm text-[var(--ink-muted)]">{esc(t['summary'])}</p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+            {''.join(cap_pills)}
+          </div>
+        </div>"""
+
         html = (
             head(f"{t['name']} · {SITE['name']}", t["summary"], f"/tool/{t['slug']}/")
             + header()
@@ -760,17 +791,7 @@ def build_tools() -> None:
           <a class="max-w-[75%] truncate font-mono text-xs text-[var(--ink-faint)] no-underline hover:text-[var(--ink)]" href="{esc(t['url'])}" rel="noopener noreferrer" target="_blank">{esc(t['url'])}</a>
           <span class="w-10"></span>
         </div>
-        <div class="bg-dot-grid flex flex-col items-center justify-center px-6 py-14 text-center sm:py-16">
-          <div class="flex items-center gap-3">
-            <span class="inline-grid h-12 w-12 place-items-center rounded-md border border-[var(--border)] bg-[var(--surface)] font-mono text-lg font-bold text-[var(--ink)]">{esc(initial(t['name']))}</span>
-            <span class="inline-grid h-12 w-12 place-items-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]">{icon(cat_icon_name(cat['slug']), 'h-5 w-5')}</span>
-          </div>
-          <p class="mt-4 font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">{esc(t['name'])}</p>
-          <p class="mt-2 max-w-lg text-sm text-[var(--ink-muted)]">{esc(t['summary'])}</p>
-          <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
-            {''.join(cap_pills)}
-          </div>
-        </div>
+        {detail_preview_body}
       </div>
     </div>
   </section>
