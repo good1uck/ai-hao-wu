@@ -1,0 +1,91 @@
+name: Sync AI Tools Catalog
+
+on:
+  schedule:
+    # Every Monday at 02:00 UTC (10:00 Beijing Time)
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: "Max new tools to sync in this run (0 = unlimited)"
+        required: false
+        default: "50"
+      capture_covers:
+        description: "Capture 16:10 WebP cover screenshots for new tools"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-catalog
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install cover capture dependencies
+        if: ${{ github.event_name == 'schedule' || inputs.capture_covers }}
+        run: |
+          pip install playwright pillow
+          playwright install chromium --with-deps
+
+      - name: Sync new tools
+        env:
+          MAX_NEW: ${{ inputs.max_new || '50' }}
+          CAPTURE_COVERS: ${{ github.event_name == 'schedule' && 'true' || inputs.capture_covers }}
+        run: |
+          ARGS="--max-new ${MAX_NEW} --build"
+          if [ "${CAPTURE_COVERS}" = "true" ]; then
+            ARGS="${ARGS} --capture-covers"
+          fi
+          python scripts/sync_catalog.py ${ARGS}
+
+      - name: Create or update Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No catalog changes detected."
+            exit 0
+          fi
+
+          BRANCH="sync/catalog-update"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${BRANCH}"
+          git add data/tools.json images/tools index.html about category tool css/style.css
+          git commit -m "chore: sync newly discovered AI tools"
+          git push -f origin "${BRANCH}"
+
+          EXISTING=$(gh pr list --head "${BRANCH}" --state open --json number -q '.[0].number')
+          if [ -z "${EXISTING}" ]; then
+            gh pr create \
+              --base main \
+              --head "${BRANCH}" \
+              --title "chore: 自动同步新增 AI 工具目录" \
+              --body "定时同步脚本检测到新收录的 AI 工具，已自动补充独立中文简介、抓取官网封面并重新构建静态页面。合并后将自动触发 GitHub Pages 部署。"
+          else
+            echo "Updated existing PR #${EXISTING}"
+          fi
