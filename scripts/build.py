@@ -145,7 +145,7 @@ def header() -> str:
   <div class="site-container flex items-center justify-between gap-4">
     <a class="inline-flex shrink-0 items-center gap-2.5 no-underline" href="{href('/')}" aria-label="{esc(SITE['name'])} 首页">
       <span class="ai-badge" aria-hidden="true">ai</span>
-      <span class="text-[17px] font-semibold tracking-[-0.03em] text-[var(--ink)]">{esc(SITE['name'])}</span>
+      <span class="text-[1.0625rem] font-semibold tracking-[-0.03em] text-[var(--ink)]">{esc(SITE['name'])}</span>
     </a>
 
     <div class="hidden max-w-sm flex-1 md:block">
@@ -159,8 +159,8 @@ def header() -> str:
     </div>
 
     <nav class="hidden items-center gap-5 md:flex" aria-label="主导航">
-      <a class="text-[15px] text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-[var(--ink)]" href="{href('/#directory')}">全部目录</a>
-      <a class="text-[15px] text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-[var(--ink)]" href="{href('/about/')}">关于</a>
+      <a class="text-[0.9375rem] text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-[var(--ink)]" href="{href('/#directory')}">全部目录</a>
+      <a class="text-[0.9375rem] text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-[var(--ink)]" href="{href('/about/')}">关于</a>
       <a class="inline-flex items-center rounded-lg bg-[var(--ink)] px-4 py-2 text-sm font-medium text-[var(--surface)] no-underline transition-opacity hover:opacity-85" href="{href('/?pricing=free#directory')}">免费工具</a>
     </nav>
 
@@ -221,7 +221,7 @@ def cmd_palette() -> str:
     </div>
     <ul id="cmd-list" class="max-h-[54vh] overflow-y-auto divide-y divide-[var(--border-soft)] p-1.5" role="listbox" aria-label="搜索结果"></ul>
     <div id="cmd-empty" class="hidden px-4 py-10 text-center text-sm text-[var(--ink-faint)]">没有匹配的工具</div>
-    <div class="flex items-center justify-between border-t border-[var(--border)] bg-[var(--subtle)] px-4 py-2 font-mono text-[11px] text-[var(--ink-faint)]">
+    <div class="flex items-center justify-between border-t border-[var(--border)] bg-[var(--subtle)] px-4 py-2 font-mono text-[0.6875rem] text-[var(--ink-faint)]">
       <span>↑↓ 选择 · Enter 打开</span>
       <span>⌘K 搜索 · ⌘⇧D 切换主题</span>
     </div>
@@ -245,9 +245,9 @@ def footer() -> str:
         <div class="flex items-center justify-between gap-3">
           <a class="inline-flex items-center gap-2.5 text-white no-underline" href="{href('/')}">
             <span class="ai-badge" aria-hidden="true">ai</span>
-            <span class="text-[17px] font-semibold tracking-[-0.03em] text-white">{esc(SITE['name'])}</span>
+            <span class="text-[1.0625rem] font-semibold tracking-[-0.03em] text-white">{esc(SITE['name'])}</span>
           </a>
-          <button type="button" data-theme-toggle class="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#ffffff1f] bg-[#141418] px-2.5 font-mono text-[11px] text-[#d4d4d8] transition-colors hover:border-[#ffffff3d] hover:text-white" aria-label="切换深色或浅色模式" title="切换主题 (⌘⇧D)">
+          <button type="button" data-theme-toggle class="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#ffffff1f] bg-[#141418] px-2.5 font-mono text-[0.6875rem] text-[#d4d4d8] transition-colors hover:border-[#ffffff3d] hover:text-white" aria-label="切换深色或浅色模式" title="切换主题 (⌘⇧D)">
             <span class="theme-icon-moon items-center gap-1.5">{icon('moon', 'h-3.5 w-3.5')}<span>深色</span></span>
             <span class="theme-icon-sun items-center gap-1.5">{icon('sun', 'h-3.5 w-3.5 text-spark')}<span>浅色</span></span>
           </button>
@@ -256,7 +256,7 @@ def footer() -> str:
       </div>
 
       <div class="md:col-span-2">
-        <h2 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717a]">站点</h2>
+        <h2 class="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-[#71717a]">站点</h2>
         <ul class="mt-4 space-y-2.5">
           <li><a class="transition-colors hover:text-white no-underline" href="{href('/')}">首页</a></li>
           <li><a class="transition-colors hover:text-white no-underline" href="{href('/#directory')}">全部目录</a></li>
@@ -267,14 +267,14 @@ def footer() -> str:
       </div>
 
       <div class="md:col-span-6">
-        <h2 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717a]">热门分类</h2>
+        <h2 class="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-[#71717a]">热门分类</h2>
         <div class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3">
           {cat_links}
         </div>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#ffffff1a] pt-6 font-mono text-[11px] tracking-[0.08em] text-[#71717a]">
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#ffffff1a] pt-6 font-mono text-[0.6875rem] tracking-[0.08em] text-[#71717a]">
       <span>{esc(SITE['name'])} · 收录 {len(TOOLS)} 款工具 · {len(CATEGORIES)} 个分类</span>
       <span>⌘K 搜索 · ⌘⇧D 切换主题</span>
     </div>
@@ -322,7 +322,7 @@ def tool_card(t: dict, index: int = 0, paginate: bool = False) -> str:
         <span class="h-1.5 w-1.5 rounded-full bg-[var(--border)]"></span>
         <span class="h-1.5 w-1.5 rounded-full bg-[var(--border)]"></span>
       </div>
-      <span class="max-w-[75%] truncate font-mono text-[10px] text-[var(--ink-faint)]">{esc(host)}</span>
+      <span class="max-w-[75%] truncate font-mono text-[0.6875rem] text-[var(--ink-faint)]">{esc(host)}</span>
     </div>
     <div class="bg-dot-grid relative flex h-[calc(100%-25px)] flex-col items-center justify-center px-4 text-center">
       <div class="pointer-events-none absolute right-3 bottom-2">{big_svg}</div>
@@ -340,7 +340,7 @@ def tool_card(t: dict, index: int = 0, paginate: bool = False) -> str:
   data-mcp="{1 if t.get('mcp') else 0}"
   data-category="{esc(t['category'])}">
   <div class="mb-3 flex items-center justify-between gap-2">
-    <span class="truncate font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-faint)]">{esc(cat_name)}</span>
+    <span class="truncate font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--ink-faint)]">{esc(cat_name)}</span>
     <a class="relative z-10 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--ink-faint)] transition-colors hover:bg-[var(--subtle)] hover:text-[var(--ink)]" href="{esc(t['url'])}" target="_blank" rel="noopener noreferrer" aria-label="访问 {esc(t['name'])} 官网" title="访问官网">
       {icon('arrow-up-right', 'h-3.5 w-3.5')}
     </a>
@@ -352,7 +352,7 @@ def tool_card(t: dict, index: int = 0, paginate: bool = False) -> str:
     <a class="no-underline after:absolute after:inset-0" href="{href('/tool/' + t['slug'] + '/')}">{esc(t['name'])}</a>
   </h3>
   <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--ink-muted)]">{esc(t['summary'])}</p>
-  <p class="mt-auto pt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ink-faint)]">{esc(meta_str)}</p>
+  <p class="mt-auto pt-4 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--ink-faint)]">{esc(meta_str)}</p>
 </article>
 """
 
@@ -363,7 +363,7 @@ def directory_sidebar(tools_scope: list[dict], active_category: str = "all") -> 
     cat_items = [
         f'<a class="sidebar-item no-underline"{all_active} href="{href("/#directory")}">'
         f'<span class="flex min-w-0 items-center gap-2">{icon("layout-grid", "sidebar-icon h-4 w-4 shrink-0")}<span class="truncate">全部工具</span></span>'
-        f'<span class="font-mono text-[11px] tabular-nums text-[var(--ink-faint)]">{len(TOOLS)}</span></a>'
+        f'<span class="font-mono text-[0.6875rem] tabular-nums text-[var(--ink-faint)]">{len(TOOLS)}</span></a>'
     ]
 
     lead_n = 10
@@ -380,7 +380,7 @@ def directory_sidebar(tools_scope: list[dict], active_category: str = "all") -> 
         cat_items.append(
             f'<a class="sidebar-item no-underline{hidden_cls}"{act}{extra_attr} href="{href("/category/" + cat["slug"] + "/")}">'
             f'<span class="flex min-w-0 items-center gap-2">{icon(cat_icon_name(cat["slug"]), "sidebar-icon h-4 w-4 shrink-0")}<span class="truncate">{esc(cat["name"])}</span></span>'
-            f'<span class="font-mono text-[11px] tabular-nums text-[var(--ink-faint)]">{ncat}</span></a>'
+            f'<span class="font-mono text-[0.6875rem] tabular-nums text-[var(--ink-faint)]">{ncat}</span></a>'
         )
 
     more_btn = ""
@@ -388,7 +388,7 @@ def directory_sidebar(tools_scope: list[dict], active_category: str = "all") -> 
         expanded = "true" if active_in_extra else "false"
         label = "收起分类" if active_in_extra else f"展开更多 (+{extra_count})"
         more_btn = (
-            f'<button type="button" id="sidebar-cat-more" class="mt-2 hidden w-full items-center gap-1 py-1 text-left font-mono text-[11px] text-[var(--ink-faint)] transition-colors hover:text-[var(--ink)] md:inline-flex" aria-expanded="{expanded}">'
+            f'<button type="button" id="sidebar-cat-more" class="mt-2 hidden w-full items-center gap-1 py-1 text-left font-mono text-[0.6875rem] text-[var(--ink-faint)] transition-colors hover:text-[var(--ink)] md:inline-flex" aria-expanded="{expanded}">'
             f'<span>{label}</span>{icon("chevron-down", "h-3.5 w-3.5")}</button>'
         )
 
@@ -404,7 +404,7 @@ def directory_sidebar(tools_scope: list[dict], active_category: str = "all") -> 
         return (
             f'<button type="button" class="sidebar-item w-auto text-left md:w-full"{act} data-filter-btn="{key}">'
             f'<span class="truncate">{label}</span>'
-            f'<span class="font-mono text-[11px] tabular-nums text-[var(--ink-faint)]">{count}</span></button>'
+            f'<span class="font-mono text-[0.6875rem] tabular-nums text-[var(--ink-faint)]">{count}</span></button>'
         )
 
     return f"""<aside class="min-w-0" aria-label="目录筛选">
@@ -446,9 +446,9 @@ def hero_widget() -> str:
 
     pop_rows = "".join(
         f'<a class="flex items-center justify-between gap-3 border-b border-[var(--border-soft)] px-4 py-3 text-sm transition-colors last:border-b-0 hover:bg-[var(--hover)] no-underline" href="{href("/tool/" + t["slug"] + "/")}">'
-        f'<span class="flex min-w-0 items-center gap-2.5"><span class="inline-grid h-6 w-6 shrink-0 place-items-center rounded border border-[var(--border)] bg-[var(--subtle)] font-mono text-[11px] font-semibold text-[var(--ink)]">{esc(initial(t["name"]))}</span>'
+        f'<span class="flex min-w-0 items-center gap-2.5"><span class="inline-grid h-6 w-6 shrink-0 place-items-center rounded border border-[var(--border)] bg-[var(--subtle)] font-mono text-[0.6875rem] font-semibold text-[var(--ink)]">{esc(initial(t["name"]))}</span>'
         f'<span class="truncate font-medium text-[var(--ink)]">{esc(t["name"])}</span></span>'
-        f'<span class="shrink-0 font-mono text-[11px] text-[var(--ink-faint)]">{esc(CATEGORIES.get(t["category"], {}).get("name", ""))}</span></a>'
+        f'<span class="shrink-0 font-mono text-[0.6875rem] text-[var(--ink-faint)]">{esc(CATEGORIES.get(t["category"], {}).get("name", ""))}</span></a>'
         for t in popular[:6]
     )
 
@@ -456,7 +456,7 @@ def hero_widget() -> str:
     cat_rows = "".join(
         f'<a class="flex items-center justify-between gap-3 border-b border-[var(--border-soft)] px-4 py-3 text-sm transition-colors last:border-b-0 hover:bg-[var(--hover)] no-underline" href="{href("/category/" + cat["slug"] + "/")}">'
         f'<span class="flex min-w-0 items-center gap-2.5 text-[var(--ink)]">{icon(cat_icon_name(cat["slug"]), "h-4 w-4 shrink-0 text-[var(--ink-faint)]")}<span class="truncate font-medium">{esc(cat["name"])}</span></span>'
-        f'<span class="shrink-0 font-mono text-[11px] tabular-nums text-[var(--ink-faint)]">{ncat}</span></a>'
+        f'<span class="shrink-0 font-mono text-[0.6875rem] tabular-nums text-[var(--ink-faint)]">{ncat}</span></a>'
         for ncat, cat in top_cats
     )
 
@@ -477,7 +477,7 @@ def hero_widget() -> str:
     feat_rows = "".join(
         f'<button type="button" data-jump-filter="{key}" class="flex w-full items-center justify-between gap-3 border-b border-[var(--border-soft)] px-4 py-3 text-left text-sm transition-colors last:border-b-0 hover:bg-[var(--hover)]">'
         f'<span class="truncate font-medium text-[var(--ink)]">{label}</span>'
-        f'<span class="shrink-0 font-mono text-[11px] tabular-nums text-[var(--ink-faint)]">{cnt}</span></button>'
+        f'<span class="shrink-0 font-mono text-[0.6875rem] tabular-nums text-[var(--ink-faint)]">{cnt}</span></button>'
         for label, key, cnt in features
     )
 
@@ -537,7 +537,7 @@ def build_home() -> None:
       <div class="min-w-0">
         <div class="mb-4 flex items-center justify-between gap-3">
           <p id="result-status" class="label">共 {n} 款工具 · 按收录时间排序</p>
-          <button type="button" id="filter-reset" class="hidden font-mono text-[11px] text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink)]">重置筛选</button>
+          <button type="button" id="filter-reset" class="hidden font-mono text-[0.6875rem] text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink)]">重置筛选</button>
         </div>
         <div id="tool-list" data-paginate="1" class="grid grid-cols-1 border-l border-t border-[var(--border)] sm:grid-cols-2 xl:grid-cols-3">
           {cards}
@@ -645,7 +645,7 @@ def build_categories() -> None:
       <div class="min-w-0">
         <div class="mb-4 flex items-center justify-between gap-3">
           <p id="result-status" class="label">{esc(cat['name'])} · 共 {len(tools)} 款工具</p>
-          <button type="button" id="filter-reset" class="hidden font-mono text-[11px] text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink)]">重置筛选</button>
+          <button type="button" id="filter-reset" class="hidden font-mono text-[0.6875rem] text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink)]">重置筛选</button>
         </div>
         <div id="tool-list" class="grid grid-cols-1 border-l border-t border-[var(--border)] sm:grid-cols-2 xl:grid-cols-3">
           {cards}

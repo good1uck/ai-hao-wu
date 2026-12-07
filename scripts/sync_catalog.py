@@ -400,6 +400,13 @@ def main() -> int:
     new_slugs = [t["slug"] for t in added_tools]
     print(f"Added {len(added_tools)} new tools (total now: {len(data['tools'])}).")
 
+    print("Enriching newly added tools with official website taglines...")
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "enrich_descriptions.py")],
+        cwd=str(ROOT),
+        check=False,
+    )
+
     if args.capture_covers:
         print(f"Capturing covers for {len(new_slugs)} new tools...")
         subprocess.run(
