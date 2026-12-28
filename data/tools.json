@@ -1714,8 +1714,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向语音与音频场景的 AI 工具，聚焦语音合成、克隆、识别与播客音频处理，提供免费版与付费升级方案。",
-      "body": "Alitu 是一款定位于语音与音频方向的 AI 产品，主要服务于语音合成、克隆、识别与播客音频处理等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Podcast editing software giving you a headache? Try automating the technica…",
+      "body": "Podcast editing software giving you a headache? Try automating the technical bits, with Alitu。定价模式为提供免费版与付费升级方案，支持 Web。",
       "added": "2024-12-31"
     },
     {
@@ -2517,8 +2517,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向语音与音频场景的 AI 工具，聚焦语音合成、克隆、识别与播客音频处理，提供免费版与付费升级方案，开放 API且支持 MCP。",
-      "body": "Cleanvoice 是一款定位于语音与音频方向的 AI 产品，主要服务于语音合成、克隆、识别与播客音频处理等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web 等使用方式。同时提供公开 API 与 MCP 协议支持，便于开发者集成到现有工作流或 AI 智能体中。",
+      "summary": "Remove background noise, fillers, mouth sounds, silence & more from your po…",
+      "body": "Remove background noise, fillers, mouth sounds, silence & more from your podcast with Cleanvoice AI. Get studio-quality sound without hours of editing。定价模式为提供免费版与付费升级方案，支持 Web。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-17"
     },
     {
@@ -2552,8 +2552,8 @@
         "浏览器插件",
         "CLI"
       ],
-      "summary": "面向软件开发场景的 AI 工具，聚焦代码编写、调试、审查与应用构建，提供免费版与付费升级方案，开放 API且支持 MCP。",
-      "body": "Cline 是一款定位于软件开发方向的 AI 产品，主要服务于代码编写、调试、审查与应用构建等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web、macOS、Windows、Linux、浏览器插件、CLI 等使用方式。同时提供公开 API 与 MCP 协议支持，便于开发者集成到现有工作流或 AI 智能体中。",
+      "summary": "Cline is an open-source agent that has been used and loved by millions of d…",
+      "body": "Cline is an open-source agent that has been used and loved by millions of developers. We are joining a larger platform at Replit, to continue our mission to enable anyone to build with AI。定价模式为提供免费版与付费升级方案，支持 Web、macOS、Windows、Linux、浏览器插件、CLI。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-17"
     },
     {
@@ -2970,8 +2970,8 @@
         "macOS",
         "Linux"
       ],
-      "summary": "面向软件开发场景的 AI 工具，聚焦代码编写、调试、审查与应用构建，提供免费版与付费升级方案，开放 API且支持 MCP。",
-      "body": "Devin 是一款定位于软件开发方向的 AI 产品，主要服务于代码编写、调试、审查与应用构建等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web、Windows、macOS、Linux 等使用方式。同时提供公开 API 与 MCP 协议支持，便于开发者集成到现有工作流或 AI 智能体中。",
+      "summary": "Devin is an AI coding agent and software engineer that helps developers bui…",
+      "body": "Devin is an AI coding agent and software engineer that helps developers build better software faster. Parallel cloud agents for serious engineering teams。定价模式为提供免费版与付费升级方案，支持 Web、Windows、macOS、Linux。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-17"
     },
     {
@@ -3901,8 +3901,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向效率与办公场景的 AI 工具，聚焦个人效率提升、文档协作与日常事务管理，提供免费版与付费升级方案，开放 API且支持 MCP。",
-      "body": "HappyScribe 是一款定位于效率与办公方向的 AI 产品，主要服务于个人效率提升、文档协作与日常事务管理等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web 等使用方式。同时提供公开 API 与 MCP 协议支持，便于开发者集成到现有工作流或 AI 智能体中。",
+      "summary": "Turn every meeting into notes and decisions you can act on. AI transcriptio…",
+      "body": "Turn every meeting into notes and decisions you can act on. AI transcription in 150+ languages, SOC 2 & GDPR, made in Europe. Free to try。定价模式为提供免费版与付费升级方案，支持 Web。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-11"
     },
     {
@@ -3996,8 +3996,8 @@
         "macOS",
         "Windows"
       ],
-      "summary": "面向研究与检索场景的 AI 工具，聚焦信息检索、文献整理与深度专题调研，提供免费版与付费升级方案。",
-      "body": "Heidi 是一款定位于研究与检索方向的 AI 产品，主要服务于信息检索、文献整理与深度专题调研等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web、macOS、Windows 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Heidi supports clinicians across every step of care—from documentation to e…",
+      "body": "Heidi supports clinicians across every step of care—from documentation to evidence. Practical AI tools designed to save time, reduce admin, and support…。定价模式为提供免费版与付费升级方案，支持 Web、macOS、Windows。",
       "added": "2026-11-17"
     },
     {
@@ -4412,8 +4412,8 @@
         "浏览器插件",
         "CLI"
       ],
-      "summary": "面向软件开发场景的 AI 工具，聚焦代码编写、调试、审查与应用构建，提供免费版与付费升级方案。",
-      "body": "Junie 是一款定位于软件开发方向的 AI 产品，主要服务于代码编写、调试、审查与应用构建等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web、macOS、Windows、Linux、浏览器插件、CLI 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Junie by JetBrains. AI Coding Agent。",
+      "body": "Junie by JetBrains. AI Coding Agent。定价模式为提供免费版与付费升级方案，支持 Web、macOS、Windows、Linux、浏览器插件、CLI。",
       "added": "2026-11-17"
     },
     {
@@ -4515,8 +4515,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向创意与设计场景的 AI 工具，聚焦界面设计、视觉海报与 3D 创意资产制作，提供免费版与付费升级方案，支持 MCP。",
-      "body": "Kittl 是一款定位于创意与设计方向的 AI 产品，主要服务于界面设计、视觉海报与 3D 创意资产制作等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web 等使用方式。支持 MCP 协议，可直接接入支持 MCP 的桌面端或编程助手。",
+      "summary": "Kittl is the AI design platform built for creativity. Create with top image…",
+      "body": "Kittl is the AI design platform built for creativity. Create with top image gen models, pro editing tools, mockups, and curated assets — free to start。定价模式为提供免费版与付费升级方案，支持 Web。同时提供MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-17"
     },
     {
@@ -5250,8 +5250,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向效率与办公场景的 AI 工具，聚焦个人效率提升、文档协作与日常事务管理，提供免费版与付费升级方案。",
-      "body": "Motion 是一款定位于效率与办公方向的 AI 产品，主要服务于个人效率提升、文档协作与日常事务管理等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Motion is the #1 Rated Productivity Platform for the AI Era. AI Projects, A…",
+      "body": "Motion is the #1 Rated Productivity Platform for the AI Era. AI Projects, AI Tasks, AI Calendar, AI Meetings, AI Docs, AI Notes, AI Reports, AI Workflows, and more。定价模式为提供免费版与付费升级方案，支持 Web。",
       "added": "2026-11-17"
     },
     {
@@ -5376,8 +5376,8 @@
         "Web",
         "浏览器插件"
       ],
-      "summary": "面向教育与学习场景的 AI 工具，聚焦学习辅导、知识梳理与教学辅助，提供免费版与付费升级方案。",
-      "body": "Paperpal 是一款定位于教育与学习方向的 AI 产品，主要服务于学习辅导、知识梳理与教学辅助等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web、浏览器插件 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Paperpal is a comprehensive AI academic writing tool and research assistant…",
+      "body": "Paperpal is a comprehensive AI academic writing tool and research assistant designed for researchers and students. Our AI-powered platform features grammar checker, paraphraser, plagiarism checker, AI writing assistant, citation generator, translator, Chat PDF, essay writer and journal submission checker. Our AI writin。定价模式为提供免费版与付费升级方案，支持 Web、浏览器插件。",
       "added": "2026-11-17"
     },
     {
@@ -6021,8 +6021,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向安全与合规场景的 AI 工具，聚焦安全检测、风险评估与合规防护，面向企业提供定制报价。",
-      "body": "RecordedFuture 是一款定位于安全与合规方向的 AI 产品，主要服务于安全检测、风险评估与合规防护等高频需求。定价模式为面向企业提供定制报价，目前支持 Web 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Get real-time, actionable cyber threat intelligence with Recorded Future. M…",
+      "body": "Get real-time, actionable cyber threat intelligence with Recorded Future. Mitigate cyber risks, prioritize threats, and proactively secure your organization。定价模式为面向企业提供定制报价，支持 Web。",
       "added": "2026-11-17"
     },
     {
@@ -6147,8 +6147,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向销售辅助场景的 AI 工具，聚焦线索挖掘、外呼跟进与客户关系管理，面向企业提供定制报价。",
-      "body": "Restb.ai 是一款定位于销售辅助方向的 AI 产品，主要服务于线索挖掘、外呼跟进与客户关系管理等高频需求。定价模式为面向企业提供定制报价，目前支持 Web 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Restb.ai is real estate's leading provider of visual insights. We provide c…",
+      "body": "Restb.ai is real estate's leading provider of visual insights. We provide companies with property intelligence built on computer vision and AI。定价模式为面向企业提供定制报价，支持 Web。",
       "added": "2026-11-17"
     },
     {
@@ -6222,8 +6222,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向效率与办公场景的 AI 工具，聚焦个人效率提升、文档协作与日常事务管理，面向企业提供定制报价，开放 API。",
-      "body": "Rippling 是一款定位于效率与办公方向的 AI 产品，主要服务于个人效率提升、文档协作与日常事务管理等高频需求。定价模式为面向企业提供定制报价，目前支持 Web 等使用方式。提供公开 API 接口，适合有自动化或二次开发需求的团队接入。",
+      "summary": "Rippling eliminates the friction from running a business, combining HR, IT…",
+      "body": "Rippling eliminates the friction from running a business, combining HR, IT, and Finance apps on a unified data platform。定价模式为面向企业提供定制报价，支持 Web。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-17"
     },
     {
@@ -6719,8 +6719,8 @@
         "Windows",
         "macOS"
       ],
-      "summary": "面向研究与检索场景的 AI 工具，聚焦信息检索、文献整理与深度专题调研，提供免费版与付费升级方案。",
-      "body": "Spellbook 是一款定位于研究与检索方向的 AI 产品，主要服务于信息检索、文献整理与深度专题调研等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web、Windows、macOS 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Spellbook is the #1 AI contract review and management platform for in-house…",
+      "body": "Spellbook is the #1 AI contract review and management platform for in-house teams and law firms. It uses the latest frontier models from OpenAI and Anthropic to help legal teams redline and review contracts 10x faster—available in Microsoft Word and Google Docs。定价模式为提供免费版与付费升级方案，支持 Web、Windows、macOS。",
       "added": "2026-11-17"
     },
     {
@@ -6896,8 +6896,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向营销与增长场景的 AI 工具，聚焦营销文案、电商素材与获客增长辅助，付费订阅制，开放 API且支持 MCP。",
-      "body": "Surfer 是一款定位于营销与增长方向的 AI 产品，主要服务于营销文案、电商素材与获客增长辅助等高频需求。定价模式为付费订阅制，目前支持 Web 等使用方式。同时提供公开 API 与 MCP 协议支持，便于开发者集成到现有工作流或 AI 智能体中。",
+      "summary": "Get your brand mentioned and cited in ChatGPT, Gemini, Perplexity and Googl…",
+      "body": "Get your brand mentioned and cited in ChatGPT, Gemini, Perplexity and Google AI Overviews. Track your AI visibility, close mention gaps and create content AI cites and Google ranks。定价模式为付费订阅制，支持 Web。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-17"
     },
     {
@@ -7133,8 +7133,8 @@
         "Windows",
         "iOS"
       ],
-      "summary": "面向内容创作场景的 AI 工具，聚焦文章写作、文案生成与多媒体内容生产，提供免费版与付费升级方案，开放 API。",
-      "body": "Topaz Labs 是一款定位于内容创作方向的 AI 产品，主要服务于文章写作、文案生成与多媒体内容生产等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web、macOS、Windows、iOS 等使用方式。提供公开 API 接口，适合有自动化或二次开发需求的团队接入。",
+      "summary": "Photo and video enhancement software powered by deep learning gets you the…",
+      "body": "Photo and video enhancement software powered by deep learning gets you the best image quality available for noise reduction, sharpening, upscaling, and more。定价模式为提供免费版与付费升级方案，支持 Web、macOS、Windows、iOS。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-17"
     },
     {
@@ -7178,8 +7178,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向数据分析场景的 AI 工具，聚焦数据处理、可视化分析与业务洞察，提供免费版与付费升级方案。",
-      "body": "TradeUI 是一款定位于数据分析方向的 AI 产品，主要服务于数据处理、可视化分析与业务洞察等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Trading Stocks and Options with Options Flow and Market analysis AI tools -…",
+      "body": "Trading Stocks and Options with Options Flow and Market analysis AI tools - TradeUI。定价模式为提供免费版与付费升级方案，支持 Web。",
       "added": "2026-11-17"
     },
     {
@@ -7209,8 +7209,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向创意与设计场景的 AI 工具，聚焦界面设计、视觉海报与 3D 创意资产制作，提供免费版与付费升级方案。",
-      "body": "Tripo AI 是一款定位于创意与设计方向的 AI 产品，主要服务于界面设计、视觉海报与 3D 创意资产制作等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web 等使用方式。产品以开箱即用的客户端/网页体验为主，具体功能与最新套餐以官网说明为准。",
+      "summary": "Create free 3D models with Tripo AI. Turn your text or images into high-fid…",
+      "body": "Create free 3D models with Tripo AI. Turn your text or images into high-fidelity 3D models instantly, ready for games, 3D printing and animation。定价模式为提供免费版与付费升级方案，支持 Web。",
       "added": "2026-11-11"
     },
     {
@@ -7470,8 +7470,8 @@
       "platforms": [
         "Web"
       ],
-      "summary": "面向视频创作场景的 AI 工具，聚焦视频生成、剪辑与数字人制作，提供免费版与付费升级方案，开放 API。",
-      "body": "Vidu 是一款定位于视频创作方向的 AI 产品，主要服务于视频生成、剪辑与数字人制作等高频需求。定价模式为提供免费版与付费升级方案，目前支持 Web 等使用方式。提供公开 API 接口，适合有自动化或二次开发需求的团队接入。",
+      "summary": "Create videos with Vidu, an AI video generator for text prompts, images, an…",
+      "body": "Create videos with Vidu, an AI video generator for text prompts, images, and references with fast workflows for social content, ads, and storytelling。定价模式为提供免费版与付费升级方案，支持 Web。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-17"
     },
     {
@@ -8072,6 +8072,422 @@
       "summary": "OpenCode 是在您工作的地方工作的开源编码代理。",
       "body": "OpenCode 是在您工作的地方工作的开源编码代理。连接来自 200 多个提供商（包括 Claude、GPT 和 Gemini）的 AI 模型，或者免费开始。定价模式为提供免费版与付费升级方案，支持 Web、macOS、Windows、Linux、iOS、CLI。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
       "added": "2026-11-17"
+    },
+    {
+      "slug": "bardeen",
+      "name": "Bardeen",
+      "url": "https://www.bardeen.ai/",
+      "category": "sales",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Source leads with our agentic web scraper, qualify them with AI and reach t…",
+      "body": "Source leads with our agentic web scraper, qualify them with AI and reach them with contact enrichment。定价模式为提供免费版与付费升级方案，支持 Web。",
+      "added": "2026-11-20"
+    },
+    {
+      "slug": "browser-use",
+      "name": "Browser Use",
+      "url": "https://browser-use.com/",
+      "category": "automation",
+      "pricing": "Freemium",
+      "api": true,
+      "mcp": false,
+      "platforms": [
+        "Web",
+        "CLI"
+      ],
+      "summary": "97.6% through bot walls on Stealth Bench V2 (Dec 8, 2026). Cloud browsers a…",
+      "body": "97.6% through bot walls on Stealth Bench V2 (Dec 8, 2026). Cloud browsers at $0.06/hour. $1 free。定价模式为提供免费版与付费升级方案，支持 Web、CLI。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "bvt-viral",
+      "name": "BVT Viral",
+      "url": "https://viral.bitvaultapp.club/",
+      "category": "marketing",
+      "pricing": "Paid",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "AI social media on autopilot — you approve, it posts everywhere. By BitVault。",
+      "body": "AI social media on autopilot — you approve, it posts everywhere. By BitVault。定价模式为付费订阅制，支持 Web。",
+      "added": "2026-12-24"
+    },
+    {
+      "slug": "collov-ai",
+      "name": "Collov AI",
+      "url": "https://collov.ai/",
+      "category": "sales",
+      "pricing": "Freemium",
+      "api": true,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Transform empty spaces into stunning, market-ready homes with our cutting-e…",
+      "body": "Transform empty spaces into stunning, market-ready homes with our cutting-edge virtual staging AI. Fast, cost-effective, and realistic virtual furniture staging for real estate。定价模式为提供免费版与付费升级方案，支持 Web。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-12-21"
+    },
+    {
+      "slug": "decktopus-ai",
+      "name": "Decktopus AI",
+      "url": "https://www.decktopus.com/",
+      "category": "presentations",
+      "pricing": "Paid",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "AI presentation maker with built-in coaching and analytics. Create on-brand…",
+      "body": "AI presentation maker with built-in coaching and analytics. Create on-brand decks and carousels in minutes, rehearse with AI, track every view, and generate leads。定价模式为付费订阅制，支持 Web。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "deepscribe-ai-medical-scribe",
+      "name": "DeepScribe",
+      "url": "https://www.deepscribe.ai/",
+      "category": "research",
+      "pricing": "Contact",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Ambient AI built for specialty medicine. DeepScribe turns clinical conversa…",
+      "body": "Ambient AI built for specialty medicine. DeepScribe turns clinical conversations into specialty-specific notes for oncology, urology, cardiology and more. Rated 99.5 by KLAS。定价模式为面向企业提供定制报价，支持 Web。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "fal",
+      "name": "fal",
+      "url": "https://fal.ai/",
+      "category": "software-dev",
+      "pricing": "Paid",
+      "api": true,
+      "mcp": true,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Access 1,500+ AI models for image, video, and audio generation. Deploy with…",
+      "body": "Access 1,500+ AI models for image, video, and audio generation. Deploy with serverless GPUs, 10x faster inference, and 99.99% uptime. Trusted by 2.5M+ devs。定价模式为付费订阅制，支持 Web。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-11-20"
+    },
+    {
+      "slug": "gizmo",
+      "name": "Gizmo",
+      "url": "https://gizmo.ai/",
+      "category": "education",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Gizmo uses AI to make learning addictive. Input in what you are learning an…",
+      "body": "Gizmo uses AI to make learning addictive. Input in what you are learning and our AI turns it into AI flashcards that you can quiz in a gamified way using spaced repetition and active recall。定价模式为提供免费版与付费升级方案，支持 Web。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "goshortsai",
+      "name": "Goshortsai",
+      "url": "https://goshortsai.com/",
+      "category": "video",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "GoShortsAI turns photos and prompts into 9:16 AI videos and viral Shorts. E…",
+      "body": "GoShortsAI turns photos and prompts into 9:16 AI videos and viral Shorts. Explore 87+ AI video effects, motion control, and daily free credits online。定价模式为提供免费版与付费升级方案，支持 Web。",
+      "added": "2026-12-07"
+    },
+    {
+      "slug": "hume-ai",
+      "name": "Hume AI",
+      "url": "https://www.hume.ai/",
+      "category": "data",
+      "pricing": "Contact",
+      "api": true,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Hume AI helps frontier labs and enterprises build more emotionally intellig…",
+      "body": "Hume AI helps frontier labs and enterprises build more emotionally intelligent voice AI through voice-native evaluation, human judgment, and evidence that guides improvement。定价模式为面向企业提供定制报价，支持 Web。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "lakera",
+      "name": "Lakera",
+      "url": "https://www.lakera.ai/",
+      "category": "security",
+      "pricing": "Freemium",
+      "api": true,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "The AI-native security platform to accelerate GenAI initiatives—trusted by…",
+      "body": "The AI-native security platform to accelerate GenAI initiatives—trusted by Fortune 500s, backed by the world’s largest AI red team。定价模式为提供免费版与付费升级方案，支持 Web。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "lilt",
+      "name": "LILT",
+      "url": "https://lilt.com/",
+      "category": "translation",
+      "pricing": "Contact",
+      "api": true,
+      "mcp": true,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "面向翻译与多语言场景的 AI 工具，聚焦多语种机器翻译与双语阅读辅助，面向企业提供定制报价，开放 API且支持 MCP。",
+      "body": "LILT 是一款定位于翻译与多语言方向的 AI 产品，主要服务于多语种机器翻译与双语阅读辅助等高频需求。定价模式为面向企业提供定制报价，目前支持 Web 等使用方式。同时提供公开 API 与 MCP 协议支持，便于开发者集成到现有工作流或 AI 智能体中。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "meetgeek",
+      "name": "MeetGeek",
+      "url": "https://meetgeek.ai/",
+      "category": "productivity",
+      "pricing": "Freemium",
+      "api": true,
+      "mcp": true,
+      "platforms": [
+        "Web",
+        "macOS",
+        "Windows",
+        "iOS",
+        "Android",
+        "浏览器插件"
+      ],
+      "summary": "MeetGeek is the AI meeting platform that records, transcribes and summarize…",
+      "body": "MeetGeek is the AI meeting platform that records, transcribes and summarizes every meeting, then automates the follow-up. Free to start, no bot required。定价模式为提供免费版与付费升级方案，支持 Web、macOS、Windows、iOS、Android、浏览器插件。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "melodymatrix",
+      "name": "MelodyMatrix",
+      "url": "https://melodymatrix.rocks/",
+      "category": "music",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "summary": "Visualize and record your MIDI playing as piano, sheet music, chords, guita…",
+      "body": "Visualize and record your MIDI playing as piano, sheet music, chords, guitar and drums at once. For macOS, Windows and Linux。定价模式为提供免费版与付费升级方案，支持 macOS、Windows、Linux。",
+      "added": "2026-12-26"
+    },
+    {
+      "slug": "narva",
+      "name": "Narva",
+      "url": "https://narva.app/",
+      "category": "video",
+      "pricing": "Paid",
+      "api": true,
+      "mcp": true,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Finished faceless YouTube videos and Shorts from a topic, script or voiceover。",
+      "body": "Finished faceless YouTube videos and Shorts from a topic, script or voiceover。定价模式为付费订阅制，支持 Web。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-12-23"
+    },
+    {
+      "slug": "paperguide",
+      "name": "Paperguide",
+      "url": "https://paperguide.ai/",
+      "category": "research",
+      "pricing": "Freemium",
+      "api": true,
+      "mcp": true,
+      "platforms": [
+        "Web",
+        "浏览器插件"
+      ],
+      "summary": "AI-native platform for literature reviews and auditable systematic reviews…",
+      "body": "AI-native platform for literature reviews and auditable systematic reviews, with reference management and research agents。定价模式为提供免费版与付费升级方案，支持 Web、浏览器插件。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "redcopilot-ai-chat-for-reddit-marketing",
+      "name": "RedCopilot: AI Chat for Reddit Marketing",
+      "url": "https://redcopilot.certifiedkarma.com/",
+      "category": "marketing",
+      "pricing": "Freemium",
+      "api": true,
+      "mcp": true,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "AI chat for Reddit marketing. See what people say about your niche today: t…",
+      "body": "AI chat for Reddit marketing. See what people say about your niche today: trending posts, hot threads and what buyers ask for. Works in Claude, ChatGPT and Cursor。定价模式为提供免费版与付费升级方案，支持 Web。同时提供公开 API与MCP 协议支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-12-23"
+    },
+    {
+      "slug": "reimagine-home",
+      "name": "REimagine Home",
+      "url": "https://www.reimaginehome.ai/",
+      "category": "design",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "ReimagineHome: AI interior design & virtual staging. Upload a room photo to…",
+      "body": "ReimagineHome: AI interior design & virtual staging. Upload a room photo to get personalized designs and real shoppable products curated for your space, style, and budget。定价模式为提供免费版与付费升级方案，支持 Web。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "retell-ai",
+      "name": "Retell AI",
+      "url": "https://www.retellai.com/",
+      "category": "customer-support",
+      "pricing": "Freemium",
+      "api": true,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Build and test AI voice agents for inbound and outbound calls. Book appoint…",
+      "body": "Build and test AI voice agents for inbound and outbound calls. Book appointments, update Salesforce or HubSpot during calls, and transfer callers to your team。定价模式为提供免费版与付费升级方案，支持 Web。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-11-20"
+    },
+    {
+      "slug": "sharespeak",
+      "name": "ShareSpeak",
+      "url": "https://sharespeak.co/",
+      "category": "video",
+      "pricing": "Paid",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "summary": "Voice-activated teleprompter that stays hidden while you present. Hands-fre…",
+      "body": "Voice-activated teleprompter that stays hidden while you present. Hands-free control for screen sharing and recordings. Perfect for presenters and content creators。定价模式为付费订阅制，支持 macOS、Windows。",
+      "added": "2026-12-23"
+    },
+    {
+      "slug": "slidesai",
+      "name": "SlidesAI",
+      "url": "https://www.slidesai.io/",
+      "category": "presentations",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web",
+        "浏览器插件"
+      ],
+      "summary": "Turn notes, documents, PDFs and prompts into professional presentations wit…",
+      "body": "Turn notes, documents, PDFs and prompts into professional presentations with SlidesAI. Works in Google Slides, PowerPoint, ChatGPT and web. Try Now。定价模式为提供免费版与付费升级方案，支持 Web、浏览器插件。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "sloyd",
+      "name": "Sloyd",
+      "url": "https://www.sloyd.ai/",
+      "category": "design",
+      "pricing": "Freemium",
+      "api": true,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Create 3D models from text or images with AI. Refine, texture, rig and expo…",
+      "body": "Create 3D models from text or images with AI. Refine, texture, rig and export for games and 3D printing. Try free; unlimited 3D generations on paid plans。定价模式为提供免费版与付费升级方案，支持 Web。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "smartcat",
+      "name": "Smartcat",
+      "url": "https://www.smartcat.com/",
+      "category": "translation",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "The AI platform for global content | All-in-one solution。",
+      "body": "The AI platform for global content | All-in-one solution。定价模式为提供免费版与付费升级方案，支持 Web。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "stable-audio",
+      "name": "Stable Audio",
+      "url": "https://stableaudio.com/",
+      "category": "music",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Stable Audio is a toolkit for making music and sound, one take at a time. I…",
+      "body": "Stable Audio is a toolkit for making music and sound, one take at a time. It has customizable, commercially safe models and apps that give professionals detailed control。定价模式为提供免费版与付费升级方案，支持 Web。",
+      "added": "2026-12-08"
+    },
+    {
+      "slug": "stencilpad",
+      "name": "StencilPad",
+      "url": "https://stencilpad.com/",
+      "category": "image",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Free online stencil maker for tattoos. Drop a photo or picture, choose outl…",
+      "body": "Free online stencil maker for tattoos. Drop a photo or picture, choose outline, linework, shading or dotwork, and print the stencil true to size. No sign-up。定价模式为提供免费版与付费升级方案，支持 Web。",
+      "added": "2026-12-26"
+    },
+    {
+      "slug": "supio",
+      "name": "Supio",
+      "url": "https://www.supio.com/",
+      "category": "research",
+      "pricing": "Contact",
+      "api": true,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Supio is your unified legal AI platform that supports your whole case from…",
+      "body": "Supio is your unified legal AI platform that supports your whole case from intake to verdict. Fast and accurate Demands and MedChrons help win bigger settlements faster. Litigation Drafting makes drafting documents a breeze so you can focus on refinement and strategy。定价模式为面向企业提供定制报价，支持 Web。同时提供公开 API支持，便于开发者集成到现有工作流或智能体中。",
+      "added": "2026-11-20"
+    },
+    {
+      "slug": "thrivexdnacom",
+      "name": "ThriveXDNA",
+      "url": "https://thrivexdna.com/",
+      "category": "productivity",
+      "pricing": "Freemium",
+      "api": false,
+      "mcp": false,
+      "platforms": [
+        "Web"
+      ],
+      "summary": "Fitness, money and mindset habits that last: training and recovery you'll s…",
+      "body": "Fitness, money and mindset habits that last: training and recovery you'll stick to, coverage for when your body needs time, and the free 90-day Thrive Code。定价模式为提供免费版与付费升级方案，支持 Web。",
+      "added": "2026-12-24"
     }
   ]
 }
